@@ -35,3 +35,16 @@ describe("demo seed", () => {
     expect(await count(db, campaigns)).toBe(6);
   });
 });
+
+describe("demo observations", () => {
+  it("seeds sessions and reports in several states", async () => {
+    const db = await createTestDb();
+    await seedIfEmpty(db);
+    const { environmentalReports, surfSessions } = await import("../schema");
+    const reports = await db.select({ status: environmentalReports.status }).from(environmentalReports);
+    const sessions = await db.select({ id: surfSessions.id }).from(surfSessions);
+    expect(reports.length).toBe(14);
+    expect(new Set(reports.map((r) => r.status))).toEqual(new Set(["unverified", "community_confirmed", "organizer_verified"]));
+    expect(sessions.length).toBeGreaterThanOrEqual(18); // capped at 3 points/day, but sessions are all stored
+  });
+});

@@ -1,10 +1,11 @@
 import { eq, inArray, sql } from "drizzle-orm";
 import { hashPassword } from "@/lib/auth/password";
-import { campaigns, groups, profiles, spots, users } from "../schema";
+import { campaigns, environmentalReports, groups, profiles, spots, users } from "../schema";
 import type { Db } from "../types";
 import { seedCampaigns } from "./campaigns";
 import { DEMO_PASSWORD, DEMO_USERS } from "./demo-accounts";
 import { seedGroups } from "./groups";
+import { seedObservations } from "./observations";
 import { SEED_SPOTS, type SpotKey } from "./spots";
 
 export type SeedContext = {
@@ -24,6 +25,8 @@ const hasDemoGroups = async (db: Db) =>
   (await db.select({ id: groups.id }).from(groups).where(eq(groups.slug, "hammamet-ocean-guardians"))).length > 0;
 const hasDemoCampaigns = async (db: Db) =>
   (await db.select({ id: campaigns.id }).from(campaigns).where(eq(campaigns.isDemo, true)).limit(1)).length > 0;
+const hasDemoObservations = async (db: Db) =>
+  (await db.select({ id: environmentalReports.id }).from(environmentalReports).where(eq(environmentalReports.isDemo, true)).limit(1)).length > 0;
 
 async function seedBase(db: Db): Promise<void> {
   const passwordHash = await hashPassword(DEMO_PASSWORD);
@@ -75,4 +78,5 @@ export async function seedIfEmpty(db: Db, now = new Date()): Promise<void> {
     ctx = (await loadContext(db, now))!;
   }
   if (!(await hasDemoCampaigns(db))) await seedCampaigns(ctx);
+  if (!(await hasDemoObservations(db))) await seedObservations(ctx);
 }
