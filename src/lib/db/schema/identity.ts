@@ -7,13 +7,13 @@ export const gearLevel = pgEnum("gear_level", ["beginner", "intermediate", "expe
 /** Themed avatars: marine "chips" used across the app (casino + ocean). */
 export const avatarKind = pgEnum("avatar_kind", [
   "turtle",
-  "octopus",
-  "dolphin",
-  "whale",
-  "seal",
-  "crab",
-  "jellyfish",
-  "manta",
+  "fish",
+  "shell",
+  "shrimp",
+  "anchor",
+  "sailboat",
+  "waves",
+  "sun",
 ]);
 
 const timestamps = {
