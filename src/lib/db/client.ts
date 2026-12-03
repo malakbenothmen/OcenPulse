@@ -1,6 +1,7 @@
 import "server-only";
-import path from "node:path";
+import { readFileSync } from "node:fs";
 import { mkdirSync } from "node:fs";
+import path from "node:path";
 import * as schema from "./schema";
 import type { Db } from "./types";
 
@@ -10,46 +11,92 @@ export function dataDir(): string {
   return path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATA_DIR ?? ".data");
 }
 
-async function createPgliteDb(): Promise<Db> {
+type Handle = { db: Db; migrate: () => Promise<void> };
+
+async function openPglite(): Promise<Handle> {
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");
   const dir = path.join(dataDir(), "pglite");
   mkdirSync(dir, { recursive: true });
-  const client = new PGlite(dir);
-  const db = drizzle({ client, schema });
-  await migrate(db, { migrationsFolder: MIGRATIONS_FOLDER });
-  return db as unknown as Db;
+  const db = drizzle({ client: new PGlite(dir), schema });
+  return { db: db as unknown as Db, migrate: () => migrate(db, { migrationsFolder: MIGRATIONS_FOLDER }) };
 }
 
-async function createPostgresDb(url: string): Promise<Db> {
+async function openPostgres(url: string): Promise<Handle> {
   const { default: postgres } = await import("postgres");
   const { drizzle } = await import("drizzle-orm/postgres-js");
   const { migrate } = await import("drizzle-orm/postgres-js/migrator");
   const db = drizzle({ client: postgres(url, { max: 10 }), schema });
-  await migrate(db, { migrationsFolder: MIGRATIONS_FOLDER });
-  return db as unknown as Db;
+  return { db: db as unknown as Db, migrate: () => migrate(db, { migrationsFolder: MIGRATIONS_FOLDER }) };
 }
 
-const globalForDb = globalThis as unknown as { __oceanPulseDb?: Promise<Db> };
+function migrationCount(): number {
+  const journal = JSON.parse(readFileSync(path.join(MIGRATIONS_FOLDER, "meta", "_journal.json"), "utf8"));
+  return Array.isArray(journal.entries) ? journal.entries.length : 0;
+}
+
+/** Apply pending migrations, then seed demo data into an empty database. */
+async function prepare(handle: Handle): Promise<void> {
+  await handle.migrate();
+  if (process.env.SEED_DEMO_DATA !== "false") {
+    const { seedIfEmpty } = await import("./seed");
+    await seedIfEmpty(handle.db);
+  }
+}
+
+async function boot(): Promise<Handle> {
+  const url = process.env.DATABASE_URL;
+  const handle = await (url ? openPostgres(url) : openPglite());
+  await prepare(handle);
+  return handle;
+}
+
+type DbState = { handle?: Promise<Handle>; migrations?: number };
+const globalForDb = globalThis as unknown as { __oceanPulseDbState?: DbState; __oceanPulseDb?: Promise<Db> };
+
+// Transitional (dev only): an earlier version cached a bare Promise<Db> under
+// `__oceanPulseDb`. Reuse that open PGlite instead of opening a second one on
+// the same data directory after hot reload. Safe to delete after a restart.
+if (!globalForDb.__oceanPulseDbState && globalForDb.__oceanPulseDb) {
+  const legacy = globalForDb.__oceanPulseDb;
+  globalForDb.__oceanPulseDbState = {
+    migrations: -1,
+    handle: legacy.then(async (db) => {
+      const { migrate } = await import("drizzle-orm/pglite/migrator");
+      type PgliteDb = Parameters<typeof migrate>[0];
+      return { db, migrate: () => migrate(db as unknown as PgliteDb, { migrationsFolder: MIGRATIONS_FOLDER }) };
+    }),
+  };
+}
 
 /**
- * Lazily opens (and migrates) the database once per process.
- * The promise lives on globalThis so dev HMR does not open a second PGlite
- * instance on the same data directory.
+ * Lazily opens, migrates and (when empty) seeds the database once per process.
+ * State lives on globalThis so dev HMR does not open a second PGlite instance on
+ * the same data directory. In development, new migration files are applied
+ * without restarting the dev server.
  */
-export function getDb(): Promise<Db> {
+export async function getDb(): Promise<Db> {
   if (process.env.NEXT_PHASE === "phase-production-build") {
     // A DB read during `next build` means a component escaped its <Suspense>
     // boundary / connection() call. Fail loudly instead of touching .data.
     throw new Error("getDb() called during next build: move the read behind connection() or cookies().");
   }
-  if (!globalForDb.__oceanPulseDb) {
-    const url = process.env.DATABASE_URL;
-    globalForDb.__oceanPulseDb = (url ? createPostgresDb(url) : createPgliteDb()).catch((error) => {
-      globalForDb.__oceanPulseDb = undefined;
+  const state = (globalForDb.__oceanPulseDbState ??= {});
+  if (!state.handle) {
+    state.migrations = migrationCount();
+    state.handle = boot().catch((error) => {
+      state.handle = undefined;
       throw error;
     });
   }
-  return globalForDb.__oceanPulseDb;
+  const handle = await state.handle;
+  if (process.env.NODE_ENV !== "production") {
+    const count = migrationCount();
+    if (count !== state.migrations) {
+      state.migrations = count;
+      await prepare(handle);
+    }
+  }
+  return handle.db;
 }
