@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { io } from "next/cache";
 import * as schema from "./schema";
 import type { Db } from "./types";
 
@@ -77,6 +78,9 @@ if (!globalForDb.__oceanPulseDbState && globalForDb.__oceanPulseDb) {
  * without restarting the dev server.
  */
 export async function getDb(): Promise<Db> {
+  // Database work (and the `new Date()` comparisons around it) is request-time
+  // IO: io() suspends during prerendering and resolves immediately at request time.
+  await io();
   if (process.env.NEXT_PHASE === "phase-production-build") {
     // A DB read during `next build` means a component escaped its <Suspense>
     // boundary / connection() call. Fail loudly instead of touching .data.
@@ -94,8 +98,8 @@ export async function getDb(): Promise<Db> {
   if (process.env.NODE_ENV !== "production") {
     const count = migrationCount();
     if (count !== state.migrations) {
-      state.migrations = count;
       await prepare(handle);
+      state.migrations = count; // only after success, so a failed seed is retried
     }
   }
   return handle.db;

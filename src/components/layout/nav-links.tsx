@@ -2,66 +2,119 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { isActive, NAV_ITEMS } from "@/config/nav";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./nav-icon";
 
+/*
+ * The pathname is URL data: reading it outside <Suspense> would tie the shared
+ * App Shell to one URL. Each nav renders its links statically as the fallback
+ * and only the active highlight streams in.
+ */
+
+function DesktopList({ pathname }: { pathname: string | null }) {
+  return (
+    <ul className="flex items-center gap-1">
+      {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => {
+        const active = pathname !== null && isActive(pathname, item.href);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3.5 py-2 text-sm transition-colors",
+                active ? "bg-white/10 text-aqua-300" : "text-sand-100/80 hover:text-sand-100",
+              )}
+            >
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function ActiveDesktopList() {
+  return <DesktopList pathname={usePathname()} />;
+}
+
 /** Desktop navigation with an aria-current active state. */
 export function NavLinks() {
-  const pathname = usePathname();
   return (
     <nav aria-label="Main" className="hidden lg:block">
-      <ul className="flex items-center gap-1">
-        {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => {
-          const active = isActive(pathname, item.href);
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "rounded-full px-3.5 py-2 text-sm transition-colors",
-                  active ? "bg-white/10 text-aqua-300" : "text-sand-100/80 hover:text-sand-100",
-                )}
-              >
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <Suspense fallback={<DesktopList pathname={null} />}>
+        <ActiveDesktopList />
+      </Suspense>
     </nav>
   );
 }
 
+function TabList({ pathname }: { pathname: string | null }) {
+  return (
+    <ul className="mx-auto grid max-w-lg grid-cols-5">
+      {NAV_ITEMS.filter((item) => item.mobile).map((item) => {
+        const active = pathname !== null && isActive(pathname, item.href);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px]", active ? "text-aqua-300" : "text-mist")}
+            >
+              <NavIcon name={item.icon} className="size-5" />
+              {item.label === "My Profile" ? "Me" : item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function ActiveTabList() {
+  return <TabList pathname={usePathname()} />;
+}
+
 /** Bottom tab bar for phones (5 most used destinations). */
 export function MobileTabBar() {
-  const pathname = usePathname();
   return (
     <nav
       aria-label="Quick"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
-        {NAV_ITEMS.filter((item) => item.mobile).map((item) => {
-          const active = isActive(pathname, item.href);
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[11px]",
-                  active ? "text-aqua-300" : "text-mist",
-                )}
-              >
-                <NavIcon name={item.icon} className="size-5" />
-                {item.label === "My Profile" ? "Me" : item.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <Suspense fallback={<TabList pathname={null} />}>
+        <ActiveTabList />
+      </Suspense>
     </nav>
   );
+}
+
+export function SheetList({ pathname, onNavigate }: { pathname: string | null; onNavigate: () => void }) {
+  return (
+    <ul className="flex flex-col gap-1">
+      {NAV_ITEMS.map((item) => {
+        const active = pathname !== null && isActive(pathname, item.href);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={cn("flex items-center gap-3 rounded-xl px-3 py-3", active ? "bg-white/10 text-aqua-300" : "text-sand-100 hover:bg-white/5")}
+            >
+              <NavIcon name={item.icon} className="size-5" />
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ActiveSheetList({ onNavigate }: { onNavigate: () => void }) {
+  return <SheetList pathname={usePathname()} onNavigate={onNavigate} />;
 }

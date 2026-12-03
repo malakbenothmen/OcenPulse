@@ -1,18 +1,14 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
-import { useState } from "react";
-import { isActive, NAV_ITEMS } from "@/config/nav";
-import { cn } from "@/lib/utils";
-import { NavIcon } from "./nav-icon";
+import { Suspense, useState } from "react";
+import { ActiveSheetList, SheetList } from "./nav-links";
 
 /** Full navigation sheet for small screens (Radix Dialog: focus trap + Esc). */
 export function MobileMenu() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
@@ -32,27 +28,9 @@ export function MobileMenu() {
           </div>
           <Dialog.Description className="sr-only">Main navigation</Dialog.Description>
           <nav aria-label="Mobile">
-            <ul className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-3",
-                        active ? "bg-white/10 text-aqua-300" : "text-sand-100 hover:bg-white/5",
-                      )}
-                    >
-                      <NavIcon name={item.icon} className="size-5" />
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <Suspense fallback={<SheetList pathname={null} onNavigate={close} />}>
+              <ActiveSheetList onNavigate={close} />
+            </Suspense>
           </nav>
         </Dialog.Content>
       </Dialog.Portal>
