@@ -13,14 +13,14 @@ export type DemoAccount = { email: string; password: string; name: string; role:
 
 export function SignInForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
   const next = useSearchParams().get("next") ?? "";
-  const [state, formAction, pending] = useFormAction(signInAction);
+  const [state, onSubmit, pending] = useFormAction(signInAction);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const errors = fieldErrorsOf(state);
 
   return (
     <div className="flex flex-col gap-6">
-      <form action={formAction} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
         <input type="hidden" name="next" value={next} />
         <Field id="email" label="Email" errors={errors.email}>
           <Input
@@ -84,10 +84,10 @@ export function SignInForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
 }
 
 export function SignUpForm() {
-  const [state, formAction, pending] = useFormAction(signUpAction);
+  const [state, onSubmit, pending] = useFormAction(signUpAction);
   const errors = fieldErrorsOf(state);
   return (
-    <form action={formAction} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       <Field id="displayName" label="Display name" errors={errors.displayName} hint="Shown to your groups.">
         <Input {...fieldAria("displayName", errors.displayName)} autoComplete="nickname" required />
       </Field>

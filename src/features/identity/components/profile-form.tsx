@@ -22,10 +22,10 @@ type ProfileFormProps = {
 };
 
 export function ProfileForm({ defaults, spots }: ProfileFormProps) {
-  const [state, formAction, pending] = useFormAction(updateProfileAction);
+  const [state, onSubmit, pending] = useFormAction(updateProfileAction);
   const errors = fieldErrorsOf(state);
   return (
-    <form action={formAction} className="flex flex-col gap-6" noValidate>
+    <form onSubmit={onSubmit} className="flex flex-col gap-6" noValidate>
       <Field id="displayName" label="Display name" errors={errors.displayName}>
         <Input {...fieldAria("displayName", errors.displayName)} defaultValue={defaults.displayName} required />
       </Field>

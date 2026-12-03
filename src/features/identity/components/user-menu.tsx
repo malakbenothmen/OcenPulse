@@ -3,6 +3,7 @@
 import { ChevronDown, LogOut, Megaphone, TriangleAlert, UserRound, Waves } from "lucide-react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
+import { startTransition } from "react";
 import { signOutAction } from "../server/actions";
 import type { Avatar } from "../schema";
 import { AvatarChip } from "./avatar-chip";
@@ -47,13 +48,10 @@ export function UserMenu({ displayName, avatar }: { displayName: string; avatar:
             </Link>
           </DropdownMenu.Item>
           <DropdownMenu.Separator className="my-1 h-px bg-white/10" />
-          <form action={signOutAction}>
-            <DropdownMenu.Item asChild className={itemClass}>
-              <button type="submit" className="w-full">
-                <LogOut /> Sign out
-              </button>
-            </DropdownMenu.Item>
-          </form>
+          {/* Call the action directly: a <form> inside the portal unmounts when the menu closes. */}
+          <DropdownMenu.Item className={itemClass} onSelect={() => startTransition(() => signOutAction())}>
+            <LogOut /> Sign out
+          </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
