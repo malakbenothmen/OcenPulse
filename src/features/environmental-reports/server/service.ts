@@ -1,4 +1,5 @@
 import { and, eq, inArray } from "drizzle-orm";
+import { recordActivity } from "@/features/gamification/server/activity";
 import { notify, recordEvent, validateEvent } from "@/features/gamification/server/service";
 import { environmentalReports, groupMembers, reportConfirmations } from "@/lib/db/schema";
 import type { DbOrTx } from "@/lib/db/types";
@@ -32,6 +33,7 @@ export async function createReport(db: DbOrTx, userId: string, input: ReportInpu
       refId: report.id,
       meta: { hasPhoto: Boolean(input.photo), tags: reportTags(input.category) },
     }, now);
+    await recordActivity(tx, userId, "report.created");
     return report;
   });
 }
@@ -54,6 +56,7 @@ export async function confirmReport(db: DbOrTx, userId: string, reportId: string
       .returning({ userId: reportConfirmations.userId });
     if (inserted.length === 0) return; // already confirmed by this user
     await recordEvent(tx, { userId, source: "report_confirmation", refId: reportId });
+    await recordActivity(tx, userId, "report.confirmed");
     if (report.status === "unverified") {
       await tx.update(environmentalReports).set({ status: "community_confirmed" }).where(eq(environmentalReports.id, reportId));
     }

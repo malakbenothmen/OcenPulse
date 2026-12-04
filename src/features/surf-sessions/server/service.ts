@@ -1,4 +1,5 @@
 import { and, desc, eq, sql } from "drizzle-orm";
+import { recordActivity } from "@/features/gamification/server/activity";
 import { recordEvent } from "@/features/gamification/server/service";
 import { spots, surfSessions } from "@/lib/db/schema";
 import type { DbOrTx } from "@/lib/db/types";
@@ -36,6 +37,7 @@ export async function logSession(db: DbOrTx, userId: string, input: SessionInput
   return db.transaction(async (tx) => {
     const [row] = await tx.insert(surfSessions).values({ userId, ...values(input) }).returning({ id: surfSessions.id });
     await recordEvent(tx, { userId, source: "session_logged", refId: row.id }, now);
+    await recordActivity(tx, userId, "session.logged");
     return row;
   });
 }

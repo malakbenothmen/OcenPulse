@@ -1,4 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
+import { recordActivity } from "@/features/gamification/server/activity";
 import { requireGroupRole } from "@/features/groups/server/service";
 import { campaignParticipants, campaigns, campaignUpdates } from "@/lib/db/schema";
 import type { DbOrTx } from "@/lib/db/types";
@@ -77,6 +78,7 @@ export async function joinCampaign(db: DbOrTx, userId: string, campaignId: strin
       throw new ConflictError("This campaign is full.");
     }
     await tx.insert(campaignParticipants).values({ campaignId, userId });
+    await recordActivity(tx, userId, "campaign.joined");
     return campaign;
   });
 }

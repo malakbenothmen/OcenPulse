@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { and, eq, like } from "drizzle-orm";
+import { recordActivity } from "@/features/gamification/server/activity";
 import { groupMembers, groups } from "@/lib/db/schema";
 import type { DbOrTx } from "@/lib/db/types";
 import { ConflictError, ForbiddenError, NotFoundError } from "@/lib/errors";
@@ -72,6 +73,7 @@ async function addMember(db: DbOrTx, groupId: string, userId: string): Promise<b
     .values({ groupId, userId, role: "member" })
     .onConflictDoNothing()
     .returning({ userId: groupMembers.userId });
+  if (rows.length > 0) await recordActivity(db, userId, "group.joined");
   return rows.length > 0;
 }
 

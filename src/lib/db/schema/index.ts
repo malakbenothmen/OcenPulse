@@ -6,3 +6,4 @@ export * from "./campaigns";
 export * from "./observations";
 export * from "./challenges";
 export * from "./ai";
+export * from "./quest";
