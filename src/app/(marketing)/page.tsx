@@ -9,14 +9,16 @@ import { CampaignCover } from "@/features/campaigns/components/campaign-cover";
 import { listCampaigns } from "@/features/campaigns/server/queries";
 import { getImpactSplit, getTotals } from "@/features/dashboard/server/queries";
 import { communityValidatedPoints } from "@/features/gamification/server/queries";
-import { Hero } from "@/features/landing/components/hero";
+import { ImmersiveHero, INTRO_DECISION_SCRIPT } from "@/features/landing/components/immersive-hero";
 import { ParallaxBand } from "@/features/landing/components/parallax-band";
 import { getDb } from "@/lib/db/client";
 
 export default function LandingPage() {
   return (
     <>
-      <Hero />
+      {/* Decides before paint whether the cinematic intro plays (no flash). */}
+      <script dangerouslySetInnerHTML={{ __html: INTRO_DECISION_SCRIPT }} />
+      <ImmersiveHero />
       <section id="pulse" aria-label="Live community figures" className="mx-auto w-full max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6">
         <Suspense fallback={<Skeleton className="h-28" />}>
           <LiveStats />

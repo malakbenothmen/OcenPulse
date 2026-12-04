@@ -46,7 +46,10 @@ export function SiteFooter() {
         </p>
         <p className="max-w-xl text-xs">
           Community observations are visual reports, not scientific water-quality analyses. Points and
-          rewards have no monetary value.
+          rewards have no monetary value.{" "}
+          <a href="/credits" className="underline underline-offset-2 hover:text-sand-100">
+            Photo credits
+          </a>
         </p>
       </div>
     </footer>
