@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Skeleton } from "@/components/ui/display";
 import type { ProductFacts, SectionId } from "@/features/smart-gear/domain/types";
+import { ActivityTracker } from "@/features/ocean-quest/components/activity-tracker";
 import { getProduct, listProducts } from "@/features/smart-gear/server/catalog";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export const metadata = { title: "Compare gear" };
 
@@ -43,10 +45,12 @@ async function Compare({ params }: { params: Promise<Record<string, string | str
   const a = getProduct(String(p.a ?? "")) ?? all[0];
   const b = getProduct(String(p.b ?? "")) ?? all[1] ?? all[0];
   const products = [a, b].filter(Boolean) as ProductFacts[];
+  const user = await getCurrentUser();
   const cell = (v: string | null) => v ?? <span className="text-mist/70">Not specified in the data</span>;
 
   return (
     <div className="overflow-x-auto rounded-card border border-white/10">
+      <ActivityTracker event="gear.compared" signedIn={Boolean(user)} />
       <table className="w-full min-w-[40rem] text-left text-sm">
         <thead className="bg-navy-800/60">
           <tr>

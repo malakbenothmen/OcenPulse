@@ -25,7 +25,7 @@ test.describe("surfrider data", () => {
     await page.getByRole("button", { name: "Report observation" }).click();
     await expect(page).toHaveURL(/\/reports\/[0-9a-f-]{36}\?created=1/);
     await expect(page.getByRole("heading", { level: 1, name: "Floating litter" })).toBeVisible();
-    await expect(page.getByText("not scientific water-quality analyses").filter({ visible: true })).toBeVisible();
+    await expect(page.getByText("not scientific water-quality analyses").filter({ visible: true }).first()).toBeVisible();
   });
 
   test("the Explore dashboard shows live figures and both CSV exports", async ({ page }) => {

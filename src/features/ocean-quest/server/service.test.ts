@@ -11,7 +11,7 @@ import { ConflictError } from "@/lib/errors";
 import { questOracleTask } from "@/services/ai/modules/quest-oracle";
 import { createTestDb } from "@/test/db";
 import { BASE_DECK } from "../domain/deck";
-import { flipCard, listMyMissions, spinsLeft, spinWheel, todaysHand } from "./service";
+import { flipCard, listMyMissions, spinWheel, todaysHand } from "./service";
 
 const NOW = new Date("2026-12-04T10:00:00Z");
 const rulesOracle = async (input: Parameters<ReturnType<typeof questOracleTask>["fallback"]>[0]) => ({ data: questOracleTask(input).fallback(input), engine: "rules" as const });

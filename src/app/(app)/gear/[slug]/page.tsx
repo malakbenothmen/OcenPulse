@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge, Skeleton } from "@/components/ui/display";
+import { ActivityTracker } from "@/features/ocean-quest/components/activity-tracker";
 import { LevelSwitch } from "@/features/smart-gear/components/level-switch";
 import { ProductSheet } from "@/features/smart-gear/components/product-sheet";
 import { LEVELS, type Level } from "@/features/smart-gear/domain/layouts";
@@ -61,6 +62,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
       </aside>
 
       <div className="flex flex-col gap-6">
+        <ActivityTracker event="gear.viewed" signedIn={Boolean(user)} />
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             <Badge tone="sand">{product.brand}</Badge>

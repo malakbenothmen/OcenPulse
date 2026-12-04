@@ -5,6 +5,10 @@ import { AvatarChip } from "@/features/identity/components/avatar-chip";
 import { DeleteAccount } from "@/features/identity/components/delete-account";
 import { ProfileForm } from "@/features/identity/components/profile-form";
 import { listSpots } from "@/features/spots/server/queries";
+import { CampaignCard } from "@/features/campaigns/components/campaign-card";
+import { campaignsForUser } from "@/features/campaigns/server/queries";
+import { ProgressPanel } from "@/features/gamification/components/progress-panel";
+import { getUserProgress, listNotifications } from "@/features/gamification/server/queries";
 import { requireUser } from "@/lib/auth/current-user";
 import { getDb } from "@/lib/db/client";
 
@@ -14,10 +18,40 @@ export default function MePage({ searchParams }: PageProps<"/me">) {
   return (
     <>
       <PageHeader eyebrow="My Profile" title="Your ocean log" description="Your identity, progress and settings." />
-      <Suspense fallback={<Skeleton className="h-96" />}>
-        <ProfileSection welcome={searchParams.then((p) => p.welcome === "1")} />
-      </Suspense>
+      <div className="flex flex-col gap-10">
+        <Suspense fallback={<Skeleton className="h-72" />}>
+          <ProgressSection />
+        </Suspense>
+        <Suspense fallback={<Skeleton className="h-96" />}>
+          <ProfileSection welcome={searchParams.then((p) => p.welcome === "1")} />
+        </Suspense>
+      </div>
     </>
+  );
+}
+
+async function ProgressSection() {
+  const user = await requireUser("/me");
+  const db = await getDb();
+  const [progress, notifications, campaigns] = await Promise.all([getUserProgress(db, user.id), listNotifications(db, user.id, 8), campaignsForUser(db, user.id)]);
+  return (
+    <div className="flex flex-col gap-6">
+      <ProgressPanel progress={progress} notifications={notifications} />
+      {campaigns.length > 0 && (
+        <section aria-labelledby="my-campaigns">
+          <h2 id="my-campaigns" className="mb-4 font-display text-2xl">
+            My campaigns
+          </h2>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {campaigns.slice(0, 6).map((c) => (
+              <li key={c.id}>
+                <CampaignCard campaign={c} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }
 

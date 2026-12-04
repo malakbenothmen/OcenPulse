@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { cn } from "@/lib/utils";
 import { LEVELS, type Level } from "../domain/layouts";
+import { trackActivityAction } from "@/features/ocean-quest/server/actions";
 import { setGearLevelAction } from "../server/actions";
 
 const COPY: Record<Level, string> = { beginner: "Beginner", intermediate: "Intermediate", expert: "Expert" };
@@ -24,7 +25,10 @@ export function LevelSwitch({ level, signedIn }: { level: Level; signedIn: boole
           onClick={() =>
             startTransition(async () => {
               router.replace(`${pathname}?level=${l}`, { scroll: false });
-              if (signedIn) await setGearLevelAction({ level: l });
+              if (signedIn) {
+                await setGearLevelAction({ level: l });
+                await trackActivityAction({ event: "gear.level_changed" });
+              }
             })
           }
           className={cn(

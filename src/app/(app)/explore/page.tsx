@@ -11,6 +11,9 @@ import { Card, Skeleton } from "@/components/ui/display";
 import { getCategoryBreakdown, getImpactSplit, getMapLayers, getTopSpots, getTotals, getWeeklyActivity } from "@/features/dashboard/server/queries";
 import { ObservationDisclaimer } from "@/features/environmental-reports/components/disclaimer";
 import { CATEGORY_META } from "@/features/environmental-reports/domain";
+import { ActivityTracker } from "@/features/ocean-quest/components/activity-tracker";
+import { FeelingLucky } from "@/features/ocean-quest/components/casino-extras";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { formatDuration } from "@/features/surf-sessions/domain";
 import { getDb } from "@/lib/db/client";
 import { runAi } from "@/services/ai";
@@ -38,6 +41,7 @@ export default function ExplorePage() {
                 <TriangleAlert /> Report
               </Link>
             </Button>
+            <FeelingLucky variant="outline" />
           </>
         }
       />
@@ -64,7 +68,7 @@ export default function ExplorePage() {
 }
 
 async function Kpis() {
-  const t = await getTotals(await getDb());
+  const [t, user] = await Promise.all([getDb().then(getTotals), getCurrentUser()]);
   const tiles = [
     { label: "Sessions logged", value: t.sessions, sub: `${formatDuration(t.minutes)} in the water` },
     { label: "Observations", value: t.observations, sub: `${t.confirmedObservations} confirmed by the community` },
@@ -73,6 +77,7 @@ async function Kpis() {
   ];
   return (
     <section aria-label="Key figures">
+      <ActivityTracker event="dashboard.viewed" signedIn={Boolean(user)} />
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => (
           <Card key={tile.label} className="p-4 sm:p-5">
