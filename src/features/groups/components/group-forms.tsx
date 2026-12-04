@@ -39,9 +39,9 @@ export function CreateGroupForm({ spots }: { spots: SpotOption[] }) {
           ].map((opt) => (
             <label key={opt.value} className="cursor-pointer">
               <input type="radio" name="visibility" value={opt.value} defaultChecked={opt.value === "public"} className="peer sr-only" />
-              <span className="block rounded-xl border border-white/12 p-3 peer-checked:border-aqua-300 peer-checked:bg-aqua-300/10 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="block rounded-sm border border-line p-3 peer-checked:border-teal-600 peer-checked:bg-teal-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 <span className="block text-sm font-medium">{opt.title}</span>
-                <span className="block text-xs text-mist">{opt.text}</span>
+                <span className="block text-xs text-muted">{opt.text}</span>
               </span>
             </label>
           ))}
@@ -63,7 +63,7 @@ export function InviteLink({ code }: { code: string }) {
   const path = `/join/${code}`;
   return (
     <div className="flex items-center gap-2">
-      <code className="flex-1 truncate rounded-lg bg-navy-950/70 px-3 py-2 text-sm text-aqua-200">{path}</code>
+      <code className="flex-1 truncate rounded-lg bg-paper px-3 py-2 text-sm text-teal-600">{path}</code>
       <Button
         type="button"
         variant="secondary"

@@ -1,12 +1,19 @@
-/** Brand palette from the brief. Mirrors the tokens in `src/app/globals.css`. */
+/**
+ * "Swell Editorial" palette (from the user's reference): white paper, turquoise
+ * water, black ink. Mirrors the tokens in `src/app/globals.css`.
+ */
 export const palette = {
-  navy: "#071B2C",
-  ocean: "#087E95",
-  aqua: "#4DE0D0",
-  sand: "#F1E8D5",
+  canvas: "#FFFFFF",
+  paper: "#F3F4F3",
+  ink: "#0D1316",
+  muted: "#5B6870",
+  teal: "#0E6F80",
+  tealBright: "#1592A6",
+  water: "#0C6E80",
+  waterDeep: "#08495A",
+  coral: "#B93A27",
+  gold: "#94620A",
   white: "#FFFFFF",
-  mist: "#9FB3C3",
-  coral: "#FF7A6B",
 } as const;
 
 function channelToLinear(channel: number): number {

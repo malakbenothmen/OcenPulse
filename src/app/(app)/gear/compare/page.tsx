@@ -46,18 +46,18 @@ async function Compare({ params }: { params: Promise<Record<string, string | str
   const b = getProduct(String(p.b ?? "")) ?? all[1] ?? all[0];
   const products = [a, b].filter(Boolean) as ProductFacts[];
   const user = await getCurrentUser();
-  const cell = (v: string | null) => v ?? <span className="text-mist/70">Not specified in the data</span>;
+  const cell = (v: string | null) => v ?? <span className="text-muted">Not specified in the data</span>;
 
   return (
-    <div className="overflow-x-auto rounded-card border border-white/10">
+    <div className="overflow-x-auto rounded-sm border border-line">
       <ActivityTracker event="gear.compared" signedIn={Boolean(user)} />
       <table className="w-full min-w-[40rem] text-left text-sm">
-        <thead className="bg-navy-800/60">
+        <thead className="bg-paper">
           <tr>
-            <th scope="col" className="w-48 p-4 font-normal text-mist">Attribute</th>
+            <th scope="col" className="w-48 p-4 font-normal text-muted">Attribute</th>
             {products.map((prod) => (
               <th key={prod.slug} scope="col" className="p-4 align-top">
-                <Link href={`/gear/${prod.slug}`} className="font-display text-lg text-sand-100 hover:text-aqua-300">
+                <Link href={`/gear/${prod.slug}`} className="font-display text-lg text-ink hover:text-teal-600">
                   {prod.name}
                 </Link>
               </th>
@@ -66,16 +66,16 @@ async function Compare({ params }: { params: Promise<Record<string, string | str
         </thead>
         <tbody>
           {ROWS.map((row) => (
-            <tr key={row.label} className="border-t border-white/8">
-              <th scope="row" className="p-4 font-normal text-mist">{row.label}</th>
+            <tr key={row.label} className="border-t border-line">
+              <th scope="row" className="p-4 font-normal text-muted">{row.label}</th>
               {products.map((prod) => (
                 <td key={prod.slug} className="p-4 align-top">{cell(row.get(prod))}</td>
               ))}
             </tr>
           ))}
           {SECTION_ROWS.map((id) => (
-            <tr key={id} className="border-t border-white/8">
-              <th scope="row" className="p-4 font-normal text-mist capitalize">{id.replace("_", " ")}</th>
+            <tr key={id} className="border-t border-line">
+              <th scope="row" className="p-4 font-normal text-muted capitalize">{id.replace("_", " ")}</th>
               {products.map((prod) => (
                 <td key={prod.slug} className="p-4 align-top">{cell(sectionSummary(prod, id))}</td>
               ))}

@@ -38,7 +38,7 @@ async function Impact({ id }: { id: Promise<string> }) {
 
   return (
     <>
-      <Link href={`/campaigns/${c.id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-mist hover:text-aqua-300">
+      <Link href={`/campaigns/${c.id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-teal-600">
         <ArrowLeft className="size-4" aria-hidden /> Back to campaign
       </Link>
       <PageHeader eyebrow="Impact report" title={c.title} description={`${c.spotName}, ${c.spotCity} · ${formatDate(c.startsAt)}`} />
@@ -49,7 +49,7 @@ async function Impact({ id }: { id: Promise<string> }) {
           {canEdit && (
             <Card>
               <h2 className="mb-1 font-display text-xl">{report ? "Update the declared results" : "Declare the results"}</h2>
-              <p className="mb-5 text-sm text-mist">Report what was actually observed. A second organizer verifies before results count as verified.</p>
+              <p className="mb-5 text-sm text-muted">Report what was actually observed. A second organizer verifies before results count as verified.</p>
               <DeclareImpactForm
                 campaignId={c.id}
                 goalUnit={c.goalUnit}
@@ -69,9 +69,9 @@ async function Impact({ id }: { id: Promise<string> }) {
         </div>
         <aside className="flex flex-col gap-4">
           {canVerify && (
-            <Card className="border-aqua-300/30">
+            <Card className="border-teal-600/30">
               <h2 className="font-display text-lg">Second-organizer verification</h2>
-              <p className="mt-1 mb-4 text-sm text-mist">Confirm these results match what you saw. Verified results are locked.</p>
+              <p className="mt-1 mb-4 text-sm text-muted">Confirm these results match what you saw. Verified results are locked.</p>
               <ActionButton action={verifyImpactAction.bind(null, { campaignId: c.id })} confirmMessage="Verify and lock these results?" successMessage="Results verified.">
                 Verify results
               </ActionButton>
@@ -79,12 +79,12 @@ async function Impact({ id }: { id: Promise<string> }) {
           )}
           {isOrganizer && report?.status === "declared" && report.declaredBy === viewer?.id && (
             <Card>
-              <p className="text-sm text-mist">You declared these results: another organizer or the group owner must verify them.</p>
+              <p className="text-sm text-muted">You declared these results: another organizer or the group owner must verify them.</p>
             </Card>
           )}
           <Card className="flex gap-3">
-            <ShieldAlert className="size-6 shrink-0 text-coral-400" aria-hidden />
-            <p className="text-sm text-mist">
+            <ShieldAlert className="size-6 shrink-0 text-coral-600" aria-hidden />
+            <p className="text-sm text-muted">
               Weights are estimates declared by organizers, not laboratory measurements. Hazardous or unknown waste is never
               collected by volunteers: it is reported to the competent authorities.
             </p>
@@ -111,9 +111,9 @@ function ReportView({ report }: { report: NonNullable<CampaignDetail["impact"]> 
       </div>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {kpis.map((k) => (
-          <div key={k.label} className="flex flex-col rounded-2xl bg-navy-950/50 p-4">
-            <dt className="mt-1 text-xs text-mist">{k.label}</dt>
-            <dd className="order-first font-display text-3xl text-aqua-300 tabular-nums">{k.value}</dd>
+          <div key={k.label} className="flex flex-col rounded-sm bg-paper p-4">
+            <dt className="mt-1 text-xs text-muted">{k.label}</dt>
+            <dd className="order-first font-display text-3xl text-teal-600 tabular-nums">{k.value}</dd>
           </div>
         ))}
       </dl>
@@ -138,14 +138,14 @@ function ReportView({ report }: { report: NonNullable<CampaignDetail["impact"]> 
             src ? (
               <figure key={label}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- user upload served by our own route */}
-                <img src={src} alt={`${label} the action`} className="h-48 w-full rounded-xl object-cover" />
-                <figcaption className="mt-1 text-xs text-mist">{label}</figcaption>
+                <img src={src} alt={`${label} the action`} className="h-48 w-full rounded-sm object-cover" />
+                <figcaption className="mt-1 text-xs text-muted">{label}</figcaption>
               </figure>
             ) : null,
           )}
         </div>
       )}
-      {report.comment && <blockquote className="border-l-2 border-aqua-300/50 pl-4 text-sm text-sand-100/90">{report.comment}</blockquote>}
+      {report.comment && <blockquote className="border-l-2 border-teal-600/50 pl-4 text-sm text-ink">{report.comment}</blockquote>}
     </Card>
   );
 }

@@ -9,7 +9,7 @@ Tous les comptes ont le mot de passe `oceanpulse`. Sur la page de connexion, un 
 
 ---
 
-**Scène 1 — L'arrivée (≈ 30 s).** Page d'accueil : océan 3D animé, titre « Surf. Connect. Protect. », puis défilement en parallaxe : chiffres en direct, campagnes, défis, Smart Gear, Ocean Quest.
+**Scène 1 — L'arrivée (≈ 30 s).** Page d'accueil (première visite : courte intro lumineuse, « Skip intro » possible) : photo de surf en plein jour, mot géant SURF / CONNECT / PROTECT qui passe derrière la lèvre de la vague et le surfeur, menu centré. Au défilement, la vague remplit l'écran, la mousse remonte et révèle la page blanche : chiffres en direct, campagnes en cartes éditoriales, défis, Ocean Quest sur l'eau turquoise, Smart Gear.
 
 **Scène 2 — Créer « Clean Our Beach » (≈ 60 s).** Se connecter en **Lina** → *Campaigns* → **Create a campaign**.
 - *Type* : Beach Cleanup → **Next**.

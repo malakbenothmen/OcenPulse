@@ -1,3 +1,4 @@
+import { TeamEmblem } from "@/features/landing/components/team-emblem";
 import { Lock, MapPin, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,11 +32,11 @@ async function GroupView({ slug }: { slug: Promise<string> }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="relative overflow-hidden rounded-card border border-white/10 bg-gradient-to-br from-ocean-500/40 via-navy-800 to-navy-900 p-6 sm:p-10">
-        <p className="text-xs font-semibold tracking-[0.25em] text-aqua-300 uppercase">Group</p>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl">{group.name}</h1>
-        {group.description && <p className="mt-3 max-w-2xl text-mist">{group.description}</p>}
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-mist">
+      <header className="relative overflow-hidden border-b border-ink pb-10">
+        <p className="label-caps flex items-center gap-3 text-teal-600"><TeamEmblem name={group.name} size={36} /> Group</p>
+        <h1 className="chapter-word mt-4 text-[clamp(2.6rem,7vw,6rem)]">{group.name}</h1>
+        {group.description && <p className="mt-4 max-w-2xl text-ink-soft">{group.description}</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
           <span className="flex items-center gap-1.5">
             <UsersRound className="size-4" aria-hidden /> {pluralize(group.members.length, "member")}
           </span>
@@ -62,7 +63,7 @@ async function GroupView({ slug }: { slug: Promise<string> }) {
             </ActionButton>
           )}
           {viewer && !role && group.visibility === "private" && (
-            <p className="text-sm text-mist">This group is invite-only. Ask an organizer for the invite link.</p>
+            <p className="text-sm text-muted">This group is invite-only. Ask an organizer for the invite link.</p>
           )}
           {role && role !== "owner" && (
             <ActionButton
@@ -93,7 +94,7 @@ async function GroupView({ slug }: { slug: Promise<string> }) {
           <aside className="flex flex-col gap-4">
             <Card>
               <h2 className="font-display text-lg">Invite members</h2>
-              <p className="mt-1 mb-3 text-xs text-mist">Anyone with this link can join the group.</p>
+              <p className="mt-1 mb-3 text-xs text-muted">Anyone with this link can join the group.</p>
               <InviteLink code={group.inviteCode} />
               <ActionButton
                 className="mt-3"

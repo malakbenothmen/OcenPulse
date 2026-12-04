@@ -36,11 +36,11 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
     <figure className="flex flex-col gap-3">
       <figcaption className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold">{title}</span>
-        <button type="button" className="text-xs text-aqua-300 underline-offset-4 hover:underline" onClick={() => setAsTable((v) => !v)}>
+        <button type="button" className="text-xs text-teal-600 underline-offset-4 hover:underline" onClick={() => setAsTable((v) => !v)}>
           {asTable ? "Show chart" : "Show as table"}
         </button>
       </figcaption>
-      <ul className="flex flex-wrap gap-4 text-xs text-mist" aria-label="Legend">
+      <ul className="flex flex-wrap gap-4 text-xs text-muted" aria-label="Legend">
         {SERIES.map((s) => (
           <li key={s.key} className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm" style={{ background: SERIES_COLOR[s.key] }} aria-hidden />
@@ -50,7 +50,7 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
       </ul>
       {asTable ? (
         <table className="w-full text-left text-sm">
-          <thead className="text-xs text-mist">
+          <thead className="text-xs text-muted">
             <tr>
               <th className="py-1 font-normal">Week of</th>
               <th className="py-1 text-right font-normal">Sessions</th>
@@ -59,7 +59,7 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
           </thead>
           <tbody>
             {data.map((d) => (
-              <tr key={d.week} className="border-t border-white/8">
+              <tr key={d.week} className="border-t border-line">
                 <td className="py-1.5">{weekLabel(d.week)}</td>
                 <td className="py-1.5 text-right tabular-nums">{d.sessions}</td>
                 <td className="py-1.5 text-right tabular-nums">{d.observations}</td>
@@ -110,12 +110,12 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
           {active !== null && (
             <div
               role="status"
-              className={cn("pointer-events-none absolute top-2 rounded-xl border border-white/10 bg-navy-950/95 px-3 py-2 text-xs shadow-glow")}
+              className={cn("pointer-events-none absolute top-2 rounded-sm border border-line bg-paper px-3 py-2 text-xs shadow-glow")}
               style={{ left: `${Math.min(70, ((active + 0.5) / data.length) * 100)}%` }}
             >
               <p className="mb-1 font-semibold">Week of {weekLabel(data[active].week)}</p>
               {SERIES.map((s) => (
-                <p key={s.key} className="flex items-center gap-1.5 text-sand-100">
+                <p key={s.key} className="flex items-center gap-1.5 text-ink">
                   <span className="size-2 rounded-sm" style={{ background: SERIES_COLOR[s.key] }} aria-hidden />
                   {s.label}: <strong className="tabular-nums">{data[active][s.key]}</strong>
                 </p>

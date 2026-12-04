@@ -16,7 +16,7 @@ const LeafletMap = dynamic(() => import("./leaflet-map"), {
  */
 export function MapView({ className, ...props }: MapViewProps) {
   return (
-    <div className={cn("relative isolate overflow-hidden rounded-card border border-white/10", className)}>
+    <div className={cn("relative isolate overflow-hidden rounded-sm border border-line", className)}>
       <LeafletMap {...props} className="h-full w-full" />
       <ul className="sr-only">
         {props.markers.map((m) => (

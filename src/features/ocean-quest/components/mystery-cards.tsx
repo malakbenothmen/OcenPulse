@@ -59,7 +59,7 @@ function MysteryCard({ card, initiallyFlipped }: { card: Card; initiallyFlipped:
         onPointerLeave={onLeave}
         aria-pressed={flipped}
         aria-label={flipped ? `${kind.label}: ${card.title}` : `Mystery card ${card.suit} — press to reveal`}
-        className="group relative h-96 w-full rounded-2xl text-left focus-visible:outline-none"
+        className="group relative h-96 w-full rounded-sm text-left focus-visible:outline-none"
       >
         <div
           ref={tilt}
@@ -72,7 +72,7 @@ function MysteryCard({ card, initiallyFlipped }: { card: Card; initiallyFlipped:
             )}
           >
             {/* Back: holographic abyss card */}
-            <div className="absolute inset-0 overflow-hidden rounded-2xl border border-gold-300/40 bg-[radial-gradient(120%_80%_at_50%_0%,#0b3f5c_0%,#041420_70%)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] [backface-visibility:hidden] group-focus-visible:ring-4 group-focus-visible:ring-gold-300">
+            <div className="absolute inset-0 overflow-hidden rounded-sm border border-gold-300/40 bg-[radial-gradient(120%_80%_at_50%_0%,#0b3f5c_0%,#041420_70%)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] [backface-visibility:hidden] group-focus-visible:ring-4 group-focus-visible:ring-gold-300">
               <svg viewBox="0 0 200 300" className="absolute inset-0 size-full opacity-40" aria-hidden>
                 <rect x="10" y="10" width="180" height="280" rx="12" fill="none" stroke="#f3c969" strokeWidth="1" />
                 <circle cx="100" cy="150" r="62" fill="none" stroke="#4de0d0" strokeWidth="0.8" />
@@ -82,15 +82,15 @@ function MysteryCard({ card, initiallyFlipped }: { card: Card; initiallyFlipped:
                 ))}
               </svg>
               <div className="relative flex h-full flex-col items-center justify-center gap-3">
-                <span className={cn("font-display text-7xl drop-shadow-[0_0_18px_rgba(243,201,105,0.5)]", red ? "text-coral-400" : "text-gold-300")}>{card.suit}</span>
-                <span className="font-mono text-[10px] tracking-[0.4em] text-aqua-200 uppercase">Ocean Pulse</span>
-                <span className="mt-6 font-mono text-[10px] tracking-[0.3em] text-ivory/60 uppercase">Tap to reveal</span>
+                <span className={cn("font-display text-7xl drop-shadow-[0_0_18px_rgba(243,201,105,0.5)]", red ? "text-coral-600" : "text-gold-300")}>{card.suit}</span>
+                <span className="font-mono text-[10px] tracking-[0.4em] text-teal-600 uppercase">Ocean Pulse</span>
+                <span className="mt-6 font-mono text-[10px] tracking-[0.3em] text-white uppercase">Tap to reveal</span>
               </div>
               <div className="pointer-events-none absolute inset-0 opacity-0 mix-blend-color-dodge transition-opacity duration-300 [background:radial-gradient(circle_at_var(--mx,50%)_var(--my,50%),rgba(77,224,208,0.55),rgba(243,201,105,0.25)_25%,transparent_55%)] group-hover:opacity-100" aria-hidden />
             </div>
 
             {/* Face: one design per card kind */}
-            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl bg-ivory text-navy-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-sm bg-white text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <div className="relative flex h-24 shrink-0 items-end justify-between p-4" style={{ background: kind.band, color: kind.fg }}>
                 <Icon className="absolute top-3 right-3 size-16 opacity-20" aria-hidden />
                 <span className="font-mono text-[10px] tracking-[0.3em] uppercase">{kind.label}</span>
@@ -101,7 +101,7 @@ function MysteryCard({ card, initiallyFlipped }: { card: Card; initiallyFlipped:
                   {card.title}
                 </p>
                 <p className="text-sm leading-relaxed">{card.body}</p>
-                <p className="mt-auto pt-2 font-mono text-[10px] text-navy-700">Source: {card.source}</p>
+                <p className="mt-auto pt-2 font-mono text-[10px] text-ink-soft">Source: {card.source}</p>
               </div>
               <div className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-300 [background:radial-gradient(circle_at_var(--mx,50%)_var(--my,50%),rgba(255,255,255,0.9),transparent_50%)] group-hover:opacity-100" aria-hidden />
             </div>
@@ -115,8 +115,8 @@ function MysteryCard({ card, initiallyFlipped }: { card: Card; initiallyFlipped:
 export function MysteryCards({ cards, flipped, intro, engine }: { cards: Card[]; flipped: string[]; intro: string; engine: "ai" | "rules" }) {
   return (
     <div className="flex flex-col gap-4">
-      <p className="max-w-2xl text-sand-100/90">{intro}</p>
-      <p className="flex items-center gap-1 text-xs text-mist">
+      <p className="max-w-2xl text-white/90">{intro}</p>
+      <p className="flex items-center gap-1 text-xs text-white/75">
         {engine === "ai" ? <Bot className="size-3.5" aria-hidden /> : <FileText className="size-3.5" aria-hidden />}
         {engine === "ai" ? "Hand chosen by the AI Quest Oracle from the curated deck" : "Hand chosen by rules from the curated deck"} · card contents are never generated
       </p>

@@ -32,7 +32,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr]">
       <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-        <div className="overflow-hidden rounded-card border border-white/10 bg-sand-100">
+        <div className="overflow-hidden rounded-sm border border-line bg-paper">
           {product.images[0] ? (
             // eslint-disable-next-line @next/next/no-img-element -- Decathlon CDN image from the product data
             <img src={product.images[0]} alt={product.name} className="aspect-square w-full object-contain" />
@@ -43,7 +43,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
         {product.images.length > 1 && (
           <ul className="grid grid-cols-4 gap-2" aria-label="More photos">
             {product.images.slice(1, 5).map((src) => (
-              <li key={src} className="overflow-hidden rounded-xl bg-sand-100">
+              <li key={src} className="overflow-hidden rounded-sm bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element -- Decathlon CDN image from the product data */}
                 <img src={src} alt="" loading="lazy" className="aspect-square w-full object-contain" />
               </li>
@@ -53,8 +53,8 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
         {product.colors.length > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label="Colours">
             {product.colors.map((c) => (
-              <li key={c.label} className="flex items-center gap-1.5 text-xs text-mist">
-                <span className="size-4 rounded-full border border-white/30" style={{ background: c.hexa }} aria-hidden /> {c.label}
+              <li key={c.label} className="flex items-center gap-1.5 text-xs text-muted">
+                <span className="size-4 rounded-full border border-line" style={{ background: c.hexa }} aria-hidden /> {c.label}
               </li>
             ))}
           </ul>
@@ -71,15 +71,15 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
             </Badge>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl">{product.name}</h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-mist">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
             {product.price && (
-              <span className="text-lg text-sand-100">
+              <span className="text-lg text-ink">
                 {product.price.min === product.price.max ? `${product.price.min.toFixed(2)} €` : `${product.price.min.toFixed(2)} – ${product.price.max.toFixed(2)} €`}
               </span>
             )}
             {product.rating && (
               <span className="flex items-center gap-1">
-                <Star className="size-4 fill-sun-300 text-sun-300" aria-hidden /> {product.rating.value} ({product.rating.count} reviews)
+                <Star className="size-4 fill-gold-300 text-gold-600" aria-hidden /> {product.rating.value} ({product.rating.count} reviews)
               </span>
             )}
           </div>
@@ -102,7 +102,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
           </div>
         </header>
         <ProductSheet product={product} sheet={sheet} />
-        <p className="text-xs text-mist">
+        <p className="text-xs text-muted">
           Every fact comes from the Decathlon product data; nothing is added. Prices and availability are those of the data
           snapshot, not live store values.
         </p>

@@ -1,32 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { CursorFollower } from "@/components/shared/motion/cursor";
 import { SmoothScroll } from "@/components/shared/motion/smooth-scroll";
 import { EasterEgg } from "@/features/ocean-quest/components/casino-extras";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+/** Heavy, extendable grotesque for the giant words and body copy (variable width axis). */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const barlow = Barlow_Condensed({
-  variable: "--font-barlow",
-  subsets: ["latin"],
-  weight: ["600", "800"],
+  axes: ["wdth"],
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -36,15 +26,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071B2C",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${fraunces.variable} ${inter.variable} ${barlow.variable} ${jetbrains.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${jetbrains.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {children}
-        <Toaster theme="dark" position="top-center" richColors closeButton />
+        <Toaster theme="light" position="top-center" richColors closeButton />
         <EasterEgg />
         <SmoothScroll />
         <CursorFollower />

@@ -28,8 +28,8 @@ export default function GearCatalogPage() {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => (
           <li key={p.slug}>
-            <Card className="relative flex h-full flex-col gap-3 p-0 transition-colors focus-within:border-aqua-300 hover:border-aqua-300/50 sm:p-0">
-              <div className="overflow-hidden rounded-t-card bg-sand-100">
+            <Card className="relative flex h-full flex-col gap-3 p-0 transition-colors focus-within:border-teal-600 hover:border-teal-600/50 sm:p-0">
+              <div className="overflow-hidden rounded-t-card bg-paper">
                 {p.images[0] && (
                   // eslint-disable-next-line @next/next/no-img-element -- Decathlon CDN image from the product data
                   <img src={p.images[0]} alt="" loading="lazy" className="aspect-[4/3] w-full object-contain" />
@@ -45,8 +45,8 @@ export default function GearCatalogPage() {
                     {p.name}
                   </Link>
                 </h2>
-                <p className="line-clamp-2 text-sm text-mist">{p.catchline}</p>
-                <p className="mt-auto text-xs text-mist">
+                <p className="line-clamp-2 text-sm text-muted">{p.catchline}</p>
+                <p className="mt-auto text-xs text-muted">
                   {p.sections.length} sections · {p.complexity.componentSections} components · {p.complexity.sizeMatrixRows} size-specific values
                 </p>
               </div>
@@ -55,10 +55,10 @@ export default function GearCatalogPage() {
         ))}
       </ul>
       <Card className="mt-8 flex gap-3">
-        <Waves className="size-6 shrink-0 text-aqua-300" aria-hidden />
-        <p className="text-sm text-mist">
-          <strong className="text-sand-100">Surf gear (boards, wetsuits, leashes, wax, ponchos)</strong> will use the same engine as soon as
-          verifiable product data is available — any Decathlon product JSON dropped into <code className="text-aqua-200">data/catalog</code>{" "}
+        <Waves className="size-6 shrink-0 text-teal-600" aria-hidden />
+        <p className="text-sm text-muted">
+          <strong className="text-ink">Surf gear (boards, wetsuits, leashes, wax, ponchos)</strong> will use the same engine as soon as
+          verifiable product data is available — any Decathlon product JSON dropped into <code className="text-teal-600">data/catalog</code>{" "}
           appears here automatically. We never invent specifications.
         </p>
       </Card>

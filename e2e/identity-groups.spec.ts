@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { DEMO, signIn, signOut, unique } from "./helpers";
 
 test.describe("identity", () => {

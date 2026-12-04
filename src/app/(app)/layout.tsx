@@ -1,4 +1,4 @@
-import { SiteFooter, SiteHeader } from "@/components/layout/site-header";
+import { ShortcutRail, SiteFooter, SiteHeader } from "@/components/layout/site-header";
 import { MobileTabBar } from "@/components/layout/nav-links";
 import { UserArea } from "@/components/layout/user-area";
 
@@ -10,6 +10,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <ShortcutRail />
       <MobileTabBar />
     </>
   );

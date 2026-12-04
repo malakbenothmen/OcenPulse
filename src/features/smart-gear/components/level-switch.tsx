@@ -15,7 +15,7 @@ export function LevelSwitch({ level, signedIn }: { level: Level; signedIn: boole
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   return (
-    <div role="radiogroup" aria-label="Knowledge level" className="inline-flex rounded-full border border-white/10 bg-navy-950/60 p-1" aria-busy={pending}>
+    <div role="radiogroup" aria-label="Knowledge level" className="inline-flex rounded-full border border-line bg-paper p-1" aria-busy={pending}>
       {LEVELS.map((l) => (
         <button
           key={l}
@@ -33,7 +33,7 @@ export function LevelSwitch({ level, signedIn }: { level: Level; signedIn: boole
           }
           className={cn(
             "rounded-full px-4 py-2 text-sm transition-colors",
-            l === level ? "bg-aqua-300 text-navy-900" : "text-mist hover:text-sand-100",
+            l === level ? "bg-teal-600 text-ink" : "text-muted hover:text-ink",
           )}
         >
           {COPY[l]}

@@ -15,7 +15,7 @@ import { NavIcon } from "./nav-icon";
 
 function DesktopList({ pathname }: { pathname: string | null }) {
   return (
-    <ul className="flex items-center gap-1">
+    <ul className="flex items-center gap-7">
       {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => {
         const active = pathname !== null && isActive(pathname, item.href);
         return (
@@ -24,8 +24,8 @@ function DesktopList({ pathname }: { pathname: string | null }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm transition-colors",
-                active ? "bg-white/10 text-aqua-300" : "text-sand-100/80 hover:text-sand-100",
+                "label-caps relative py-1 text-[0.64rem] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100",
+                active ? "text-teal-600 after:scale-x-100" : "text-ink hover:text-ink",
               )}
             >
               {item.label}
@@ -62,7 +62,7 @@ function TabList({ pathname }: { pathname: string | null }) {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px]", active ? "text-aqua-300" : "text-mist")}
+              className={cn("flex flex-col items-center gap-1 py-2.5 text-[10px] font-bold tracking-[0.12em] uppercase", active ? "text-teal-600" : "text-muted")}
             >
               <NavIcon name={item.icon} className="size-5" />
               {item.label === "My Profile" ? "Me" : item.label}
@@ -83,7 +83,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Quick"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
     >
       <Suspense fallback={<TabList pathname={null} />}>
         <ActiveTabList />
@@ -103,7 +103,7 @@ export function SheetList({ pathname, onNavigate }: { pathname: string | null; o
               href={item.href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={cn("flex items-center gap-3 rounded-xl px-3 py-3", active ? "bg-white/10 text-aqua-300" : "text-sand-100 hover:bg-white/5")}
+              className={cn("label-caps flex items-center gap-3 border-b border-line px-1 py-4", active ? "text-teal-600" : "text-ink hover:text-teal-600")}
             >
               <NavIcon name={item.icon} className="size-5" />
               {item.label}

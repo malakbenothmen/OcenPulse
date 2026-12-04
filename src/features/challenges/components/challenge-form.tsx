@@ -53,14 +53,14 @@ export function ChallengeForm({
           {CHALLENGE_TEMPLATES.map((t) => (
             <label key={t} className="cursor-pointer">
               <input type="radio" name="template" value={t} checked={draft.template === t} onChange={() => setDraft((d) => ({ ...d, template: t, title: TEMPLATE_META[t].name }))} className="peer sr-only" />
-              <span className="block h-full rounded-2xl border border-white/12 p-4 peer-checked:border-aqua-300 peer-checked:bg-aqua-300/10 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="block h-full rounded-sm border border-line p-4 peer-checked:border-teal-600 peer-checked:bg-teal-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 <span className="block font-medium">{TEMPLATE_META[t].name}</span>
-                <span className="mt-1 block text-xs text-mist">{TEMPLATE_META[t].question}</span>
+                <span className="mt-1 block text-xs text-muted">{TEMPLATE_META[t].question}</span>
               </span>
             </label>
           ))}
         </div>
-        <p className="mt-2 text-xs text-mist">Scoring rule: {TEMPLATE_META[draft.template].rule}</p>
+        <p className="mt-2 text-xs text-muted">Scoring rule: {TEMPLATE_META[draft.template].rule}</p>
       </fieldset>
 
       <Field id="title" label="Title" errors={errors.title}>
@@ -76,7 +76,7 @@ export function ChallengeForm({
           {(["invite", "open"] as const).map((m) => (
             <label key={m} className="cursor-pointer">
               <input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m)} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-white/15 px-4 py-2 text-sm peer-checked:border-aqua-300 peer-checked:bg-aqua-300/15 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="inline-block rounded-full border border-line px-4 py-2 text-sm peer-checked:border-teal-600 peer-checked:bg-teal-600/15 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 {m === "invite" ? "Challenge a group" : "Open to the community"}
               </span>
             </label>
@@ -108,7 +108,7 @@ export function ChallengeForm({
           <Input {...fieldAria("goalTarget", errors.goalTarget)} type="number" min={1} value={draft.goalTarget} onChange={(e) => setDraft((d) => ({ ...d, goalTarget: Number(e.target.value) }))} />
         </Field>
       </div>
-      <p className="text-xs text-mist">Ends on {ends}. Results are computed from verified data and frozen at the end date.</p>
+      <p className="text-xs text-muted">Ends on {ends}. Results are computed from verified data and frozen at the end date.</p>
 
       <FormMessage state={state && !state.ok ? state : null} />
       <div>

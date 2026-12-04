@@ -47,13 +47,13 @@ export function ImageUpload({ name, label, defaultValue, onChange, className }: 
       <span className="text-sm font-medium">{label}</span>
       <input type="hidden" name={name} value={url ?? ""} />
       {url ? (
-        <div className="relative overflow-hidden rounded-xl border border-white/10">
+        <div className="relative overflow-hidden rounded-sm border border-line">
           {/* eslint-disable-next-line @next/next/no-img-element -- user upload served by our own route */}
           <img src={url} alt={`${label} preview`} className="h-40 w-full object-cover" />
           <button
             type="button"
             onClick={() => update(undefined)}
-            className="absolute top-2 right-2 rounded-full bg-navy-950/80 p-1.5 hover:bg-navy-950"
+            className="absolute top-2 right-2 rounded-full bg-paper p-1.5 hover:bg-paper"
             aria-label={`Remove ${label.toLowerCase()}`}
           >
             <X className="size-4" />
@@ -62,7 +62,7 @@ export function ImageUpload({ name, label, defaultValue, onChange, className }: 
       ) : (
         <label
           htmlFor={id}
-          className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 text-sm text-mist hover:border-aqua-300/60 focus-within:ring-2 focus-within:ring-aqua-300"
+          className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-line text-sm text-muted hover:border-teal-600/60 focus-within:ring-2 focus-within:ring-teal-600"
         >
           {busy ? <Loader2 className="size-6 animate-spin" aria-hidden /> : <ImagePlus className="size-6" aria-hidden />}
           {busy ? "Uploading…" : "Add a photo (JPEG, PNG, WebP · 5 MB)"}
@@ -81,7 +81,7 @@ export function ImageUpload({ name, label, defaultValue, onChange, className }: 
         </label>
       )}
       {error && (
-        <p role="alert" className="text-xs text-coral-400">
+        <p role="alert" className="text-xs text-coral-600">
           {error}
         </p>
       )}

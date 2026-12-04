@@ -16,6 +16,7 @@ export default function CampaignsPage() {
   return (
     <>
       <PageHeader
+        photo="cleanup-bags"
         eyebrow="Ocean Campaigns"
         title="Act together for a beach"
         description="Cleanups, awareness days and community surf days organised by local groups."
@@ -106,7 +107,7 @@ async function Feed() {
             createdAt={item.createdAt}
             author={item.author}
             context={
-              <Link href={`/campaigns/${item.campaignId}`} className="text-sand-100 hover:text-aqua-300">
+              <Link href={`/campaigns/${item.campaignId}`} className="text-ink hover:text-teal-600">
                 {item.campaignTitle} · {item.groupName}
               </Link>
             }

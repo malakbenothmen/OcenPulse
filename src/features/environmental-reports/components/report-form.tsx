@@ -39,9 +39,9 @@ export function ReportForm({ spots, homeSpotId }: { spots: SpotOption[]; homeSpo
           {REPORT_CATEGORIES.map((cat) => (
             <label key={cat} className="cursor-pointer">
               <input type="radio" name="category" value={cat} defaultChecked={cat === "beach_litter"} className="peer sr-only" />
-              <span className="block rounded-xl border border-white/12 p-3 peer-checked:border-aqua-300 peer-checked:bg-aqua-300/10 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="block rounded-sm border border-line p-3 peer-checked:border-teal-600 peer-checked:bg-teal-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 <span className="block text-sm font-medium">{CATEGORY_META[cat].label}</span>
-                <span className="block text-xs text-mist">{CATEGORY_META[cat].hint}</span>
+                <span className="block text-xs text-muted">{CATEGORY_META[cat].hint}</span>
               </span>
             </label>
           ))}
@@ -89,13 +89,13 @@ export function ReportForm({ spots, homeSpotId }: { spots: SpotOption[]; homeSpo
             >
               <Crosshair /> Use my location
             </Button>
-            {geoError && <p className="mt-2 text-xs text-coral-400">{geoError}</p>}
+            {geoError && <p className="mt-2 text-xs text-coral-600">{geoError}</p>}
           </div>
-          <p className="text-xs text-mist">
+          <p className="text-xs text-muted">
             {point ? `Location: ${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}` : "Tap the map to place the observation."}
           </p>
           {(errors.lat || errors.lng) && (
-            <p role="alert" className="text-xs text-coral-400">
+            <p role="alert" className="text-xs text-coral-600">
               Pick the location on the map.
             </p>
           )}
@@ -119,12 +119,12 @@ export function ReportForm({ spots, homeSpotId }: { spots: SpotOption[]; homeSpo
 
       <ImageUpload name="photo" label="Photo (optional)" />
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3">
+      <label className="flex cursor-pointer items-start gap-3 rounded-sm border border-line p-3">
         <input type="checkbox" name="hazardous" value="true" checked={hazardous} onChange={(e) => setHazardous(e.target.checked)} className="mt-0.5 size-4 accent-[#FF7A6B]" />
         <span className="text-sm">Possibly hazardous or unknown waste (syringes, chemicals, drums, munitions…)</span>
       </label>
       {hazardous && (
-        <p role="alert" className="flex gap-2 rounded-xl bg-coral-400/10 p-3 text-sm text-coral-400">
+        <p role="alert" className="flex gap-2 rounded-sm bg-coral-600/10 p-3 text-sm text-coral-600">
           <TriangleAlert className="size-5 shrink-0" aria-hidden />
           Do not touch it and keep people away. Alert the competent authorities (municipality, coastguard or emergency
           services). Your report helps, but it does not replace that call.

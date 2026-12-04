@@ -109,9 +109,9 @@ export function CampaignStudio({ groups, spots, initialGroupId }: StudioProps) {
               disabled={i > stepIndex}
               className={cn(
                 "w-full min-w-20 border-t-2 pt-2 text-left text-xs transition-colors",
-                i < stepIndex && "border-aqua-300 text-aqua-200 hover:text-aqua-300",
-                i === stepIndex && "border-sand-100 text-sand-100",
-                i > stepIndex && "border-white/15 text-mist",
+                i < stepIndex && "border-teal-600 text-teal-600 hover:text-teal-600",
+                i === stepIndex && "border-ink/20 text-ink",
+                i > stepIndex && "border-line text-muted",
               )}
             >
               <span className="tabular-nums">{i + 1}.</span> {STEP_TITLE[s]}
@@ -136,12 +136,12 @@ export function CampaignStudio({ groups, spots, initialGroupId }: StudioProps) {
       </section>
 
       {serverError && (
-        <p role="alert" className="rounded-xl bg-coral-400/10 px-3 py-2 text-sm text-coral-400">
+        <p role="alert" className="rounded-sm bg-coral-600/10 px-3 py-2 text-sm text-coral-600">
           {serverError}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
         <div className="flex gap-2">
           <Button type="button" variant="ghost" onClick={() => setStepIndex((i) => Math.max(0, i - 1))} disabled={stepIndex === 0 || pending}>
             <ArrowLeft /> Back
@@ -149,7 +149,7 @@ export function CampaignStudio({ groups, spots, initialGroupId }: StudioProps) {
           <Button
             type="button"
             variant="ghost"
-            className="text-mist"
+            className="text-muted"
             onClick={() => {
               setDraft(emptyDraft(initialGroupId));
               setStepIndex(0);

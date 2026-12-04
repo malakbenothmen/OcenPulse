@@ -38,7 +38,7 @@ export function TeamEmblem({ name, size = 40 }: { name: string; size?: number })
       {Array.from({ length: waves }, (_, i) => (
         <path key={i} d={`M9 ${27 + i * 3} q2.75 -2.5 5.5 0 t5.5 0 t5.5 0 t5.5 0`} fill="none" stroke="#071b2c" strokeOpacity="0.45" strokeWidth="1.4" />
       ))}
-      <text x="20" y="21" textAnchor="middle" fontSize="11" fontWeight="800" fill="#071b2c" fontFamily="var(--font-barlow), sans-serif">
+      <text x="20" y="21" textAnchor="middle" fontSize="11" fontWeight="800" fill="#071b2c" fontFamily="var(--font-archivo), sans-serif">
         {initials}
       </text>
     </svg>

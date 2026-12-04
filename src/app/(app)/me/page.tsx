@@ -62,7 +62,7 @@ async function ProfileSection({ welcome }: { welcome: Promise<boolean> }) {
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
       <Card>
         {(await welcome) && (
-          <p role="status" className="mb-6 rounded-xl bg-aqua-300/10 px-4 py-3 text-sm text-aqua-200">
+          <p role="status" className="mb-6 rounded-sm bg-teal-600/10 px-4 py-3 text-sm text-teal-600">
             Welcome aboard, {user.displayName}! Pick your avatar chip and gear level to personalise Ocean Pulse.
           </p>
         )}
@@ -81,12 +81,12 @@ async function ProfileSection({ welcome }: { welcome: Promise<boolean> }) {
           <AvatarChip avatar={user.avatar} size="lg" />
           <div>
             <p className="font-display text-xl">{user.displayName}</p>
-            <p className="text-sm text-mist capitalize">{user.gearLevel} gear level</p>
+            <p className="text-sm text-muted capitalize">{user.gearLevel} gear level</p>
           </div>
         </Card>
         <Card>
           <h2 className="text-sm font-semibold">Privacy</h2>
-          <p className="mt-1 mb-3 text-xs text-mist">
+          <p className="mt-1 mb-3 text-xs text-muted">
             Your email is never shown or exported. Surfrider exports are anonymised.
           </p>
           <DeleteAccount />

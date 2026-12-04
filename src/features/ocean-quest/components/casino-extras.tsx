@@ -75,16 +75,16 @@ export function EasterEgg() {
   }, [open]);
   if (!open) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label="Royal Flush of the Seas" className="fixed inset-0 z-[60] flex items-center justify-center bg-navy-950/85 p-6 backdrop-blur-sm">
-      <div className="relative max-w-md rounded-card border border-sun-300/60 bg-navy-900 p-8 text-center shadow-glow">
-        <button type="button" onClick={() => setOpen(false)} className="absolute top-3 right-3 rounded-full p-2 hover:bg-white/10" aria-label="Close">
+    <div role="dialog" aria-modal="true" aria-label="Royal Flush of the Seas" className="fixed inset-0 z-[60] flex items-center justify-center bg-paper p-6 backdrop-blur-sm">
+      <div className="relative max-w-md rounded-sm border border-gold-600/40 bg-white p-8 text-center shadow-glow">
+        <button type="button" onClick={() => setOpen(false)} className="absolute top-3 right-3 rounded-full p-2 hover:bg-paper" aria-label="Close">
           <X className="size-5" />
         </button>
         <p className="text-5xl tracking-widest" aria-hidden>
           🐢 🐬 🐙 🦀 🐠
         </p>
-        <h2 className="mt-4 font-display text-3xl text-sun-300">Royal Flush of the Seas!</h2>
-        <p className="mt-3 text-sm text-mist">
+        <h2 className="mt-4 font-display text-3xl text-gold-600">Royal Flush of the Seas!</h2>
+        <p className="mt-3 text-sm text-muted">
           You found the secret hand. There is no prize money in Ocean Pulse — the real jackpot is a cleaner coast. Go spin the Mission
           Wheel and bring a friend to the next cleanup.
         </p>

@@ -1,5 +1,6 @@
 import { CalendarDays, MapPin, UsersRound } from "lucide-react";
 import Link from "next/link";
+import { MoreRule } from "@/components/shared/editorial";
 import { Badge, Progress } from "@/components/ui/display";
 import { formatDateTime } from "@/lib/utils";
 import { CAMPAIGN_TYPE_META, type CampaignType } from "../domain/types";
@@ -28,17 +29,22 @@ export type CampaignCardData = {
  */
 export function CampaignCard({ campaign, linked = true }: { campaign: CampaignCardData; linked?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/10 bg-navy-800/60 transition-[border-color,transform] duration-300 focus-within:border-aqua-300 hover:-translate-y-1 hover:border-aqua-300/50">
-      <div className="relative h-36">
-        <CampaignCover cover={campaign.coverImage} />
-        <div className="absolute top-3 left-3 flex gap-2">
-          <Badge tone="sand">{CAMPAIGN_TYPE_META[campaign.type].label}</Badge>
-          {campaign.isDemo && <Badge tone="outline" className="bg-navy-950/70">Demo data</Badge>}
+    <article className="group relative flex h-full flex-col pt-6">
+      <div className="relative flex flex-1 flex-col bg-paper pr-5 pb-6 pl-11 transition-colors group-hover:bg-[#eceeed]">
+        {/* Photo hangs over the panel with a long soft shadow, as in the reference */}
+        <div className="relative -mt-6 -mr-3 mb-5 aspect-[16/10] sm:-mr-8 overflow-hidden shadow-card transition-[transform,box-shadow] duration-500 group-hover:-translate-y-1 group-hover:shadow-lift">
+          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]">
+            <CampaignCover cover={campaign.coverImage} />
+          </div>
+          {campaign.isDemo && (
+            <Badge tone="sand" className="absolute top-3 left-3">
+              Demo data
+            </Badge>
+          )}
         </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="text-xs text-aqua-300">{campaign.groupName}</p>
-        <h3 className="font-display text-xl leading-snug text-sand-100">
+        <p className="label-caps label-vertical absolute bottom-6 left-3.5 text-[0.6rem] text-muted">{CAMPAIGN_TYPE_META[campaign.type].label}</p>
+        <p className="label-caps text-[0.62rem] text-teal-600">{campaign.groupName}</p>
+        <h3 className="mt-2 font-mono text-base leading-snug font-extrabold text-ink">
           {linked ? (
             <Link href={`/campaigns/${campaign.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {campaign.title}
@@ -47,8 +53,8 @@ export function CampaignCard({ campaign, linked = true }: { campaign: CampaignCa
             campaign.title
           )}
         </h3>
-        <p className="line-clamp-2 text-sm text-mist">{campaign.objective}</p>
-        <div className="mt-auto flex flex-col gap-2 pt-2 text-xs text-mist">
+        <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{campaign.objective}</p>
+        <div className="mt-auto flex flex-col gap-1.5 pt-4 text-xs text-muted">
           <span className="flex items-center gap-1.5">
             <CalendarDays className="size-3.5" aria-hidden /> {formatDateTime(campaign.startsAt)}
           </span>
@@ -58,9 +64,11 @@ export function CampaignCard({ campaign, linked = true }: { campaign: CampaignCa
           <span className="flex items-center gap-1.5">
             <UsersRound className="size-3.5" aria-hidden /> {campaign.registered} / {campaign.maxParticipants} participants
           </span>
-          <Progress value={campaign.registered} max={campaign.maxParticipants} label={`${campaign.title} registrations`} />
+          <Progress value={campaign.registered} max={campaign.maxParticipants} label={`${campaign.title} registrations`} className="mt-1" />
         </div>
+        <MoreRule label={linked ? "More" : "Preview"} className="mt-5" />
       </div>
+      <span className="pointer-events-none absolute inset-0 outline-offset-4 outline-teal-600 group-has-[:focus-visible]:outline-2" aria-hidden />
     </article>
   );
 }

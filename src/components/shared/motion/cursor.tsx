@@ -46,7 +46,7 @@ export function CursorFollower() {
       ref={ring}
       aria-hidden
       data-active="false"
-      className="pointer-events-none fixed top-0 left-0 z-[70] hidden size-8 rounded-full border border-aqua-300/70 opacity-0 mix-blend-difference transition-[width,height,opacity,background-color] duration-300 data-[active=true]:size-14 data-[active=true]:bg-aqua-300/15 [@media(pointer:fine)]:block"
+      className="pointer-events-none fixed top-0 left-0 z-[70] hidden size-8 rounded-full border border-teal-600/70 opacity-0 mix-blend-difference transition-[width,height,opacity,background-color] duration-300 data-[active=true]:size-14 data-[active=true]:bg-teal-600/15 [@media(pointer:fine)]:block"
     />
   );
 }

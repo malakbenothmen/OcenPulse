@@ -9,10 +9,7 @@ import { getGsap, prefersReducedMotion } from "@/lib/motion/gsap";
  * purpose in the story; with reduced motion nothing animates (final states).
  *
  *  data-reveal="lines"   children `.mask-line > span` slide up when entering
- *  data-scrub-words      each word lights up as the section scrolls
- *  data-grow             media grows from an inset frame to full bleed
  *  data-depth="0.25"     parallax depth (fraction of the viewport)
- *  data-pin-dive         pinned scene: the waterline rises and the light dims
  *
  * Only for the static shell. Content streamed inside <Suspense> uses the
  * self-contained <CountUp> and <Rise> components below, so nothing mutates
@@ -33,28 +30,9 @@ export function ScrollChoreography() {
         });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
-        const words = el.querySelectorAll("[data-word]");
-        gsap.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 45%", scrub: true } });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-grow]").forEach((el) => {
-        gsap.fromTo(el, { clipPath: "inset(18% 22% 18% 22% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "top 15%", scrub: true } });
-        const img = el.querySelector("img");
-        if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom top", scrub: true } });
-      });
-
       gsap.utils.toArray<HTMLElement>("[data-depth]").forEach((el) => {
         const depth = Number(el.dataset.depth ?? 0.2);
         gsap.fromTo(el, { yPercent: depth * 60 }, { yPercent: -depth * 60, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-pin-dive]").forEach((el) => {
-        // pinSpacing must be explicit: GSAP defaults it to false inside flex parents.
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "+=120%", scrub: true, pin: true, pinSpacing: true } });
-        tl.fromTo(el.querySelector("[data-waterline]"), { yPercent: -45 }, { yPercent: -100, ease: "none" }, 0)
-          .fromTo(el.querySelector("[data-dive-photo]"), { scale: 1.3, filter: "brightness(1.15)" }, { scale: 1, filter: "brightness(0.55)", ease: "none" }, 0)
-          .fromTo(el.querySelectorAll("[data-word]"), { opacity: 0.1 }, { opacity: 1, stagger: 0.05, ease: "none" }, 0.1);
       });
     });
     // Images and fonts change layout: refresh once everything has loaded.
@@ -66,19 +44,6 @@ export function ScrollChoreography() {
     };
   }, []);
   return null;
-}
-
-/** Splits text into word spans for data-scrub-words / data-pin-dive. */
-export function Words({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span key={i} data-word className="inline-block pr-[0.25em]">
-          {w}
-        </span>
-      ))}
-    </>
-  );
 }
 
 /** Number that counts up once when it enters the viewport (React-owned text). */

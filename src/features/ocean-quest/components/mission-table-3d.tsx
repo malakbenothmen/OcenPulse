@@ -126,7 +126,7 @@ function labelTexture(text: string) {
   // next/font exposes the generated family name through its CSS variable.
   const family =
     getComputedStyle(document.documentElement)
-      .getPropertyValue("--font-barlow")
+      .getPropertyValue("--font-archivo")
       .trim() || "'Arial Narrow', sans-serif";
   const label = text.toUpperCase();
   ctx.font = `800 80px ${family}`;
@@ -306,8 +306,8 @@ export default function MissionTable3D({
         frameloop={visible ? "always" : "never"}
         aria-hidden
       >
-        <color attach="background" args={["#041420"]} />
-        <fog attach="fog" args={["#041420", 9, 18]} />
+        <color attach="background" args={["#05303d"]} />
+        <fog attach="fog" args={["#05303d", 9, 18]} />
         <ambientLight intensity={0.35} />
         <pointLight position={[0, 4, 0]} intensity={30} color="#8beee3" />
         <pointLight position={[-4, 2.5, 3]} intensity={18} color="#ff7a6b" />

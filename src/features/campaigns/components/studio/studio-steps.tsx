@@ -53,10 +53,10 @@ export function TypeStep({ draft, errors, set, groups }: StepProps & { groups: A
                 }}
                 className="peer sr-only"
               />
-              <span className="block h-full rounded-2xl border border-white/12 p-4 transition-colors peer-checked:border-aqua-300 peer-checked:bg-aqua-300/10 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="block h-full rounded-sm border border-line p-4 transition-colors peer-checked:border-teal-600 peer-checked:bg-teal-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 <span className="block font-medium">{CAMPAIGN_TYPE_META[type].label}</span>
-                <span className="mt-1 block text-xs text-mist">{CAMPAIGN_TYPE_META[type].tagline}</span>
-                <span className="mt-2 block text-xs text-aqua-200">e.g. “{CAMPAIGN_TYPE_META[type].example}”</span>
+                <span className="mt-1 block text-xs text-muted">{CAMPAIGN_TYPE_META[type].tagline}</span>
+                <span className="mt-2 block text-xs text-teal-600">e.g. “{CAMPAIGN_TYPE_META[type].example}”</span>
               </span>
             </label>
           ))}
@@ -142,8 +142,8 @@ export function GoalStep({ draft, errors, set }: StepProps) {
           ))}
         </Select>
       </Field>
-      <p className="text-sm text-mist sm:col-span-2">
-        Goal: <strong className="text-sand-100">{draft.goalTarget} {GOAL_UNIT_LABEL[draft.goalUnit]}</strong>. Results are declared by an
+      <p className="text-sm text-muted sm:col-span-2">
+        Goal: <strong className="text-ink">{draft.goalTarget} {GOAL_UNIT_LABEL[draft.goalUnit]}</strong>. Results are declared by an
         organizer after the action and verified by a second organizer — nothing is counted in advance.
       </p>
     </div>
@@ -160,10 +160,10 @@ export function CoverStep({ draft, set }: StepProps) {
           {(Object.keys(COVER_PRESETS) as CoverPreset[]).map((key) => (
             <label key={key} className="cursor-pointer">
               <input type="radio" name="cover" className="peer sr-only" checked={draft.coverImage === `preset:${key}`} onChange={() => set("coverImage", `preset:${key}`)} />
-              <span className="block overflow-hidden rounded-xl border-2 border-transparent peer-checked:border-aqua-300 peer-focus-visible:ring-2 peer-focus-visible:ring-sand-100">
+              <span className="block overflow-hidden rounded-sm border-2 border-transparent peer-checked:border-teal-600 peer-focus-visible:ring-2 peer-focus-visible:ring-ink">
                 <CampaignCover cover={`preset:${key}`} className="h-20" />
               </span>
-              <span className="mt-1 block text-center text-xs text-mist">{COVER_PRESETS[key].label}</span>
+              <span className="mt-1 block text-center text-xs text-muted">{COVER_PRESETS[key].label}</span>
             </label>
           ))}
         </div>
@@ -177,10 +177,10 @@ export function SafetyStep({ draft, errors, set }: StepProps) {
   return (
     <fieldset className="flex flex-col gap-3" aria-describedby={errors.safety ? "safety-error" : undefined}>
       <legend className="mb-2 flex items-center gap-2 text-sm font-medium">
-        <ShieldCheck className="size-5 text-aqua-300" aria-hidden /> Safety framework for physical actions
+        <ShieldCheck className="size-5 text-teal-600" aria-hidden /> Safety framework for physical actions
       </legend>
       {SAFETY_ITEMS.map((item, i) => (
-        <label key={item} className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3 hover:border-white/25">
+        <label key={item} className="flex cursor-pointer items-start gap-3 rounded-sm border border-line p-3 hover:border-line">
           <input
             type="checkbox"
             className="mt-0.5 size-4 accent-[#4DE0D0]"
@@ -190,9 +190,9 @@ export function SafetyStep({ draft, errors, set }: StepProps) {
           <span className="text-sm">{item}</span>
         </label>
       ))}
-      <p className="text-xs text-mist">Provide gloves and bags, and plan sun and water breaks.</p>
+      <p className="text-xs text-muted">Provide gloves and bags, and plan sun and water breaks.</p>
       {errors.safety && (
-        <p id="safety-error" role="alert" className="text-xs text-coral-400">
+        <p id="safety-error" role="alert" className="text-xs text-coral-600">
           {errors.safety}
         </p>
       )}
@@ -230,12 +230,12 @@ export function PreviewStep({ draft, groupName, spot }: { draft: Draft; groupNam
           ["Capacity", `${draft.maxParticipants} participants`],
         ].map(([k, v]) => (
           <div key={k} className="grid grid-cols-[6rem_1fr] gap-2">
-            <dt className="text-mist">{k}</dt>
+            <dt className="text-muted">{k}</dt>
             <dd>{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="rounded-xl bg-navy-950/50 p-4 text-sm text-mist">{draft.description || "No description yet."}</p>
+      <p className="rounded-sm bg-paper p-4 text-sm text-muted">{draft.description || "No description yet."}</p>
       </div>
     </div>
   );

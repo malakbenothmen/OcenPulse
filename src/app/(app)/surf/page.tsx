@@ -16,6 +16,7 @@ export default function SurfPage({ searchParams }: PageProps<"/surf">) {
   return (
     <>
       <PageHeader
+        photo="wave-break"
         eyebrow="Surf Session Tracker"
         title="My sessions"
         description="Your time in the water, where and with whom. Surfrider uses aggregated, anonymous data to document exposure."
@@ -48,7 +49,7 @@ async function Sessions({ flash }: { flash: Promise<string | null> }) {
   return (
     <div className="flex flex-col gap-6">
       {message && (
-        <p role="status" className="rounded-xl bg-aqua-300/10 px-4 py-3 text-sm text-aqua-200">
+        <p role="status" className="rounded-sm bg-teal-600/10 px-4 py-3 text-sm text-teal-600">
           {message}
         </p>
       )}
@@ -59,25 +60,25 @@ async function Sessions({ flash }: { flash: Promise<string | null> }) {
           ["Spots", totals.spots],
         ].map(([label, value]) => (
           <Card key={label as string} className="flex flex-col p-4 sm:p-5">
-            <dt className="mt-1 text-xs text-mist">{label}</dt>
-            <dd className="order-first font-display text-3xl text-aqua-300 tabular-nums">{value}</dd>
+            <dt className="mt-1 text-xs text-muted">{label}</dt>
+            <dd className="order-first font-display text-3xl text-teal-600 tabular-nums">{value}</dd>
           </Card>
         ))}
       </dl>
       {sessions.length === 0 ? (
         <EmptyState icon={<Waves />} title="No sessions yet" description="Log your next session right after you get out of the water." action={<Button asChild><Link href="/surf/new">Log a session</Link></Button>} />
       ) : (
-        <ul className="flex flex-col divide-y divide-white/8 rounded-card border border-white/10 bg-navy-800/40">
+        <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-paper">
           {sessions.map((s) => (
             <li key={s.id}>
-              <Link href={`/surf/${s.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4 hover:bg-white/5">
+              <Link href={`/surf/${s.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4 hover:bg-paper">
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">
                     {s.spotName}, {s.spotCity}
                   </span>
-                  <span className="block text-xs text-mist">{formatDateTime(s.startedAt)}</span>
+                  <span className="block text-xs text-muted">{formatDateTime(s.startedAt)}</span>
                 </span>
-                <span className="font-display text-lg tabular-nums text-aqua-300">{formatDuration(s.durationMinutes)}</span>
+                <span className="font-display text-lg tabular-nums text-teal-600">{formatDuration(s.durationMinutes)}</span>
                 <span className="flex flex-wrap gap-1.5">
                   {s.waveSize && <Badge tone="outline">{WAVE_LABEL[s.waveSize]} waves</Badge>}
                   {s.activities.slice(0, 2).map((a) => (

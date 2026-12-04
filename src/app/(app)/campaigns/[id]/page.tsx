@@ -47,7 +47,7 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
   return (
     <div className="flex flex-col gap-8">
       {(await published) && (
-        <p role="status" className="rounded-xl bg-aqua-300/10 px-4 py-3 text-sm text-aqua-200">
+        <p role="status" className="rounded-sm bg-teal-600/10 px-4 py-3 text-sm text-teal-600">
           Your campaign is live. Share it and invite your group!
         </p>
       )}
@@ -57,14 +57,14 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
         <div className="flex flex-col gap-6">
           <Card>
             <h2 className="font-display text-2xl">Mission</h2>
-            <p className="mt-3 whitespace-pre-line text-sand-100/90">{c.description}</p>
+            <p className="mt-3 whitespace-pre-line text-ink">{c.description}</p>
           </Card>
 
           {physical && (
-            <Card className="flex gap-3 border-aqua-300/20">
-              <ShieldCheck className="size-6 shrink-0 text-aqua-300" aria-hidden />
-              <div className="text-sm text-mist">
-                <p className="font-medium text-sand-100">Safety framework confirmed by the organizers</p>
+            <Card className="flex gap-3 border-teal-600/20">
+              <ShieldCheck className="size-6 shrink-0 text-teal-600" aria-hidden />
+              <div className="text-sm text-muted">
+                <p className="font-medium text-ink">Safety framework confirmed by the organizers</p>
                 Supervised action, local rules respected. Never touch hazardous or unknown waste (syringes, chemicals,
                 munitions): report it to the competent authorities.
               </div>
@@ -93,21 +93,21 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
               <div>
                 <dt className="sr-only">Date</dt>
                 <dd className="flex gap-3">
-                  <CalendarDays className="size-4 shrink-0 text-aqua-300" aria-hidden />
+                  <CalendarDays className="size-4 shrink-0 text-teal-600" aria-hidden />
                   {formatDateTime(c.startsAt)}
                 </dd>
               </div>
               <div>
                 <dt className="sr-only">Duration</dt>
                 <dd className="flex gap-3">
-                  <Clock className="size-4 shrink-0 text-aqua-300" aria-hidden />
+                  <Clock className="size-4 shrink-0 text-teal-600" aria-hidden />
                   About {Math.round(c.durationMinutes / 60 * 10) / 10} h
                 </dd>
               </div>
               <div>
                 <dt className="sr-only">Place</dt>
                 <dd className="flex gap-3">
-                  <MapPin className="size-4 shrink-0 text-aqua-300" aria-hidden />
+                  <MapPin className="size-4 shrink-0 text-teal-600" aria-hidden />
                   {c.spotName}, {c.spotCity} ({c.spotCountry})
                 </dd>
               </div>
@@ -116,7 +116,7 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
             <div>
               <div className="mb-2 flex justify-between text-sm">
                 <span>Participants</span>
-                <span className="tabular-nums text-mist">
+                <span className="tabular-nums text-muted">
                   {c.participants.length} / {c.maxParticipants}
                 </span>
               </div>
@@ -128,10 +128,10 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
                 <span>
                   Goal: {c.goalTarget} {GOAL_UNIT_LABEL[c.goalUnit]}
                 </span>
-                <span className="tabular-nums text-mist">{goal.value}</span>
+                <span className="tabular-nums text-muted">{goal.value}</span>
               </div>
               <Progress value={goal.value} max={goal.target} label="Collective goal" />
-              <p className="mt-1.5 text-xs text-mist">
+              <p className="mt-1.5 text-xs text-muted">
                 {goal.source === "none" && "Measured from the impact report after the action."}
                 {goal.source === "registrations" && "Counting registrations until the action takes place."}
                 {goal.source === "attendance" && "Counting attendance confirmed by organizers."}
@@ -160,7 +160,7 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
               <ShareButton title={c.title} text={c.objective} path={`/campaigns/${c.id}`} />
             </div>
             {isOrganizer && (
-              <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
+              <div className="flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button asChild variant="outline" size="sm">
                   <Link href={`/campaigns/${c.id}/manage`}>
                     <ClipboardCheck /> Manage
@@ -174,7 +174,7 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
               </div>
             )}
             {c.impact && (
-              <Link href={`/campaigns/${c.id}/impact`} className="text-sm text-aqua-300 underline-offset-4 hover:underline">
+              <Link href={`/campaigns/${c.id}/impact`} className="text-sm text-teal-600 underline-offset-4 hover:underline">
                 View the impact report →
               </Link>
             )}
@@ -188,13 +188,13 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
               {c.organizers.map((o) => (
                 <li key={o.userId} className="flex items-center gap-2 text-sm">
                   <AvatarChip avatar={o.avatar} size="sm" label="" /> {o.name}
-                  <span className="text-xs text-mist capitalize">· {o.role}</span>
+                  <span className="text-xs text-muted capitalize">· {o.role}</span>
                 </li>
               ))}
             </ul>
             <h2 className="mt-5 text-sm font-semibold">Participants</h2>
             {c.participants.length === 0 ? (
-              <p className="mt-2 text-sm text-mist">Be the first to join.</p>
+              <p className="mt-2 text-sm text-muted">Be the first to join.</p>
             ) : (
               <ul className="mt-3 flex flex-wrap gap-2" aria-label="Registered participants">
                 {c.participants.map((p) => (

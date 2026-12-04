@@ -66,7 +66,8 @@ Copy `.env.example` to `.env.local`. Everything is optional:
 - **Surfrider data** — session tracker (spot, times, hh:mm duration, attendance by activity and boat type, products used), environmental observations with map, photo, hazard guidance and community confirmation, Explore dashboard, anonymised CSV exports.
 - **Gamification** — validated points ledger, levels, five badges, weekly leaderboards, notifications. Points require a second person for anything valuable; declared kilos earn nothing.
 - **Smart Gear** — Decathlon JSON → facts with provenance → layout chosen by product complexity and reader level (Beginner / Intermediate / Expert), size matrix parsed from the data, compare view, AI rewrite with a no-invented-numbers guard.
-- **Ocean Quest** — Mission Wheel with personalised, visible odds; Mystery Cards (sourced facts, 3D flip) picked by an AI Quest Oracle; Community Jackpot. No money, no bets, no points lost.
+- **Ocean Quest** — Mission Wheel with personalised, visible odds (3D mission table, SVG fallback); Mystery Cards (sourced facts, tilt and 3D flip) picked by an AI Quest Oracle; Community Jackpot ring. No money, no bets, no points lost.
+- **Design** — “Swell Editorial”: a daylight surf hero where the wave and surfer pass in front of a giant word, a scroll-driven foam wipe, editorial story cards and full-bleed licensed photography on every page (see `spec/SPEC-reference-redesign.md`; photo credits at `/credits`).
 - **AI engine** — Campaign Assistant, Challenge Generator, Smart Description, Ocean Insights, Quest Oracle; each with schema validation, a grounding guard, caching, rate limiting and a rules fallback.
 
 ## Architecture

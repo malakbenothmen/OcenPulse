@@ -26,6 +26,7 @@ export default function ExplorePage() {
   return (
     <>
       <PageHeader
+        photo="aerial-ocean"
         eyebrow="Explore"
         title="The pulse of the coast"
         description="Sessions, observations and campaigns from the community — computed live from the platform's data."
@@ -82,12 +83,12 @@ async function Kpis() {
         {tiles.map((tile) => (
           <Card key={tile.label} className="flex flex-col p-4 sm:p-5">
             <dt className="mt-1 text-sm">{tile.label}</dt>
-            <dd className="order-first font-display text-4xl text-sand-100 tabular-nums">{tile.value}</dd>
-            <dd className="mt-1 text-xs text-mist">{tile.sub}</dd>
+            <dd className="order-first font-display text-4xl text-ink tabular-nums">{tile.value}</dd>
+            <dd className="mt-1 text-xs text-muted">{tile.sub}</dd>
           </Card>
         ))}
       </dl>
-      {t.demoRows > 0 && <p className="mt-2 text-xs text-mist">Includes {t.demoRows} fictional demo records, badged “Demo” across the app.</p>}
+      {t.demoRows > 0 && <p className="mt-2 text-xs text-muted">Includes {t.demoRows} fictional demo records, badged “Demo” across the app.</p>}
     </section>
   );
 }
@@ -112,18 +113,18 @@ async function Insights() {
     }),
   );
   return (
-    <Card className="border-aqua-300/25 bg-gradient-to-br from-ocean-500/20 via-navy-800/60 to-navy-800/60">
+    <Card className="border-teal-600/25 bg-gradient-to-br from-teal-600 via-paper to-paper">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-display text-xl">
-          <Sparkles className="size-5 text-aqua-300" aria-hidden /> Ocean Insights
+          <Sparkles className="size-5 text-teal-600" aria-hidden /> Ocean Insights
         </h2>
-        <span className="flex items-center gap-1 text-xs text-mist">
+        <span className="flex items-center gap-1 text-xs text-muted">
           {result.engine === "ai" ? <Bot className="size-3.5" aria-hidden /> : <FileText className="size-3.5" aria-hidden />}
           {result.engine === "ai" ? "AI-written from the figures below" : "Rules-based summary of the figures below"}
         </span>
       </div>
       <p className="mt-3 text-lg">{result.data.headline}</p>
-      <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-mist">
+      <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-muted">
         {result.data.bullets.map((b) => (
           <li key={b}>{b}</li>
         ))}
@@ -139,13 +140,13 @@ async function CoastMap() {
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
         <h2 className="font-display text-xl">
           Observations & upcoming campaigns{" "}
-          <Link href="/reports" className="ml-2 text-sm font-normal text-aqua-300 hover:underline">
+          <Link href="/reports" className="ml-2 text-sm font-normal text-teal-600 hover:underline">
             All observations →
           </Link>
         </h2>
-        <ul className="flex gap-4 text-xs text-mist">
-          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-coral-400" aria-hidden /> Observation</li>
-          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-sun-300" aria-hidden /> Upcoming campaign</li>
+        <ul className="flex gap-4 text-xs text-muted">
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-coral-600" aria-hidden /> Observation</li>
+          <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-gold-300" aria-hidden /> Upcoming campaign</li>
         </ul>
       </div>
       <MapView
@@ -187,7 +188,7 @@ async function Impact() {
     <Card>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-display text-xl">
-          <Megaphone className="size-5 text-aqua-300" aria-hidden /> Campaign impact
+          <Megaphone className="size-5 text-teal-600" aria-hidden /> Campaign impact
         </h2>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="ghost" size="sm">
@@ -207,7 +208,7 @@ async function Impact() {
           { kind: "verified" as const, row: verified },
           { kind: "declared" as const, row: declared },
         ].map(({ kind, row }) => (
-          <div key={kind} className="rounded-2xl bg-navy-950/50 p-4">
+          <div key={kind} className="rounded-sm bg-paper p-4">
             <ProvenanceBadge kind={kind} />
             <dl className="mt-3 grid grid-cols-3 gap-2">
               {[
@@ -216,7 +217,7 @@ async function Impact() {
                 ["≈ kg (estimate)", row ? Math.round(row.kg) : 0],
               ].map(([label, value]) => (
                 <div key={label as string} className="flex flex-col">
-                  <dt className="text-xs text-mist">{label}</dt>
+                  <dt className="text-xs text-muted">{label}</dt>
                   <dd className="order-first font-display text-2xl tabular-nums">{value}</dd>
                 </div>
               ))}
@@ -224,7 +225,7 @@ async function Impact() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-mist">Verified and declared results are never added together. Exports are anonymised (no names or emails).</p>
+      <p className="mt-3 text-xs text-muted">Verified and declared results are never added together. Exports are anonymised (no names or emails).</p>
     </Card>
   );
 }

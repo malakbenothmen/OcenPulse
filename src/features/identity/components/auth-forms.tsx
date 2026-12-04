@@ -49,9 +49,9 @@ export function SignInForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
       </form>
 
       {demoAccounts.length > 0 && (
-        <section aria-labelledby="demo-heading" className="rounded-2xl border border-white/10 bg-navy-950/40 p-4">
-          <h2 id="demo-heading" className="text-sm font-semibold text-sand-100">
-            Demo accounts <span className="font-normal text-mist">(fictional data)</span>
+        <section aria-labelledby="demo-heading" className="rounded-sm border border-line bg-paper p-4">
+          <h2 id="demo-heading" className="text-sm font-semibold text-ink">
+            Demo accounts <span className="font-normal text-muted">(fictional data)</span>
           </h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {demoAccounts.map((account) => (
@@ -62,10 +62,10 @@ export function SignInForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
                     setEmail(account.email);
                     setPassword(account.password);
                   }}
-                  className="w-full rounded-xl border border-white/10 px-3 py-2 text-left text-sm hover:border-aqua-300/60"
+                  className="w-full rounded-sm border border-line px-3 py-2 text-left text-sm hover:border-teal-600/60"
                 >
-                  <span className="block text-sand-100">{account.name}</span>
-                  <span className="block text-xs text-mist">{account.role}</span>
+                  <span className="block text-ink">{account.name}</span>
+                  <span className="block text-xs text-muted">{account.role}</span>
                 </button>
               </li>
             ))}
@@ -73,9 +73,9 @@ export function SignInForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
         </section>
       )}
 
-      <p className="text-center text-sm text-mist">
+      <p className="text-center text-sm text-muted">
         New to Ocean Pulse?{" "}
-        <Link className="text-aqua-300 underline-offset-4 hover:underline" href="/sign-up">
+        <Link className="text-teal-600 underline-offset-4 hover:underline" href="/sign-up">
           Create an account
         </Link>
       </p>
@@ -101,9 +101,9 @@ export function SignUpForm() {
       <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Creating account…" : "Create account"}
       </Button>
-      <p className="text-center text-sm text-mist">
+      <p className="text-center text-sm text-muted">
         Already a member?{" "}
-        <Link className="text-aqua-300 underline-offset-4 hover:underline" href="/sign-in">
+        <Link className="text-teal-600 underline-offset-4 hover:underline" href="/sign-in">
           Sign in
         </Link>
       </p>

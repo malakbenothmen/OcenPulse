@@ -128,5 +128,25 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Blue_plastic_on_a_fan_coral,_turkey_beach,_wakatobi,_2018_(45088490204).jpg",
   "description": "blue plastic on a fan coral, turkey beach, wakatobi, 2018"
+ },
+ {
+  "slot": "surf-barrel",
+  "file": "/media/surf-barrel.jpg",
+  "title": "A surfer surfing on the ocean (Unsplash).jpg",
+  "author": "Ben Warren (wazzastudio), via Unsplash",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:A_surfer_surfing_on_the_ocean_(Unsplash).jpg",
+  "description": "A surfer deep in a turquoise barrel at Sunset Beach, Pupukea, Hawaii."
+ },
+ {
+  "slot": "surf-barrel-cutout",
+  "file": "/media/surf-barrel-fg.webp",
+  "title": "A surfer surfing on the ocean (Unsplash).jpg",
+  "author": "Ben Warren (wazzastudio), via Unsplash",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:A_surfer_surfing_on_the_ocean_(Unsplash).jpg",
+  "description": "Modified by Ocean Pulse: surfer, board and spray cut out of the photo above to layer the hero word behind them."
  }
 ]

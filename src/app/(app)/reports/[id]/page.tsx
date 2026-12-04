@@ -41,7 +41,7 @@ async function Report({ id, created }: { id: Promise<string>; created: Promise<b
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       {(await created) && (
-        <p role="status" className="rounded-xl bg-aqua-300/10 px-4 py-3 text-sm text-aqua-200">
+        <p role="status" className="rounded-sm bg-teal-600/10 px-4 py-3 text-sm text-teal-600">
           Thank you! Your observation is on the map. Points are validated once someone confirms it.
         </p>
       )}
@@ -52,14 +52,14 @@ async function Report({ id, created }: { id: Promise<string>; created: Promise<b
           {report.isDemo && <ProvenanceBadge kind="demo" />}
         </div>
         <h1 className="font-display text-4xl">{CATEGORY_META[report.category].label}</h1>
-        <p className="mt-2 text-sm text-mist">
+        <p className="mt-2 text-sm text-muted">
           {formatDateTime(report.observedAt)}
           {report.spotName ? ` · near ${report.spotName}, ${report.spotCity}` : ""} · reported by {report.reporter ?? "a former member"}
         </p>
       </header>
 
       {report.hazardous && (
-        <p role="alert" className="flex gap-2 rounded-xl bg-coral-400/10 p-4 text-sm text-coral-400">
+        <p role="alert" className="flex gap-2 rounded-sm bg-coral-600/10 p-4 text-sm text-coral-600">
           <TriangleAlert className="size-5 shrink-0" aria-hidden />
           Flagged as possibly hazardous: do not touch it. The competent authorities must handle it.
         </p>
@@ -70,9 +70,9 @@ async function Report({ id, created }: { id: Promise<string>; created: Promise<b
           <p className="whitespace-pre-line">{report.description}</p>
           {report.photo && (
             // eslint-disable-next-line @next/next/no-img-element -- user upload served by our own route
-            <img src={report.photo} alt="Photo of the observation" className="max-h-72 w-full rounded-xl object-cover" />
+            <img src={report.photo} alt="Photo of the observation" className="max-h-72 w-full rounded-sm object-cover" />
           )}
-          <p className="flex items-center gap-2 text-sm text-mist">
+          <p className="flex items-center gap-2 text-sm text-muted">
             <Users className="size-4" aria-hidden /> {pluralize(report.confirmations, "confirmation")}
           </p>
           <div className="flex flex-wrap gap-2">

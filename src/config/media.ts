@@ -30,7 +30,9 @@ export type MediaSlot =
   | "plastic-beach"
   | "sunset-surfers"
   | "aerial-ocean"
-  | "plastic-coral";
+  | "plastic-coral"
+  | "surf-barrel"
+  | "surf-barrel-cutout";
 
 const bySlot = new Map(MEDIA.map((m) => [m.slot, m]));
 

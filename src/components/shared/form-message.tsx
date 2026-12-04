@@ -6,13 +6,13 @@ export function FormMessage({ state, success }: { state: ActionResult<unknown> |
   if (!state) return null;
   if (state.ok) {
     return success ? (
-      <p role="status" className="flex items-center gap-2 text-sm text-aqua-200">
+      <p role="status" className="flex items-center gap-2 text-sm text-teal-600">
         <CheckCircle2 className="size-4" aria-hidden /> {success}
       </p>
     ) : null;
   }
   return (
-    <p role="alert" className="flex items-center gap-2 rounded-xl bg-coral-400/10 px-3 py-2 text-sm text-coral-400">
+    <p role="alert" className="flex items-center gap-2 rounded-sm bg-coral-600/10 px-3 py-2 text-sm text-coral-600">
       <AlertCircle className="size-4 shrink-0" aria-hidden /> {state.error}
     </p>
   );

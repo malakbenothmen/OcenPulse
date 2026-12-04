@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-xl border border-white/12 bg-navy-950/60 px-4 text-sand-100 placeholder:text-mist/70 transition-colors hover:border-white/25 focus-visible:border-aqua-300 focus-visible:outline-none aria-invalid:border-coral-400 disabled:opacity-60";
+  "w-full rounded-none border border-ink/15 bg-white px-4 text-ink placeholder:text-muted/80 transition-colors hover:border-ink/40 focus-visible:border-teal-600 focus-visible:shadow-[0_0_0_1px_var(--color-teal-600)] focus-visible:outline-none aria-invalid:border-coral-600 disabled:opacity-60";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(fieldBase, "h-11", className)} {...props} />;
@@ -14,14 +14,14 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
-    <select className={cn(fieldBase, "h-11 appearance-none bg-navy-950", className)} {...props}>
+    <select className={cn(fieldBase, "h-11 appearance-none bg-white", className)} {...props}>
       {children}
     </select>
   );
 }
 
 export function Label({ className, ...props }: ComponentProps<"label">) {
-  return <label className={cn("text-sm font-medium text-sand-100", className)} {...props} />;
+  return <label className={cn("label-caps text-ink", className)} {...props} />;
 }
 
 type FieldProps = {
@@ -40,12 +40,12 @@ export function Field({ id, label, hint, errors, children, className }: FieldPro
       <Label htmlFor={id}>{label}</Label>
       {children}
       {hint && !errors?.length && (
-        <p id={`${id}-hint`} className="text-xs text-mist">
+        <p id={`${id}-hint`} className="text-xs text-muted">
           {hint}
         </p>
       )}
       {errors?.length ? (
-        <p id={`${id}-error`} role="alert" className="text-xs text-coral-400">
+        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-coral-600">
           {errors[0]}
         </p>
       ) : null}

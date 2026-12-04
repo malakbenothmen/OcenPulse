@@ -70,7 +70,7 @@ async function EditSession({ id }: { id: Promise<string> }) {
         />
       </Card>
       <div>
-        <ActionButton variant="ghost" className="text-coral-400" action={deleteSessionAction.bind(null, { sessionId })} confirmMessage="Delete this session?">
+        <ActionButton variant="ghost" className="text-coral-600" action={deleteSessionAction.bind(null, { sessionId })} confirmMessage="Delete this session?">
           Delete session
         </ActionButton>
       </div>

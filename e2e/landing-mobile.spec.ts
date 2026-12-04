@@ -1,13 +1,24 @@
-import { expect, test } from "@playwright/test";
+import { test as fresh } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { DEMO, signIn } from "./helpers";
 
-test("scene 1 — immersive landing with live figures @mobile", async ({ page }, info) => {
+test("scene 1 — landing with live figures @mobile", async ({ page }, info) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Surf\. Connect\. Protect\./ })).toBeVisible();
   await expect(page.getByText("surf sessions logged")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Join the swell" })).toBeVisible();
-  await page.waitForTimeout(1500); // let the lazy 3D scene mount
+  await expect(page.getByRole("link", { name: "Join the swell" }).first()).toBeVisible();
   await page.screenshot({ path: `test-results/landing-${info.project.name}.png` });
+});
+
+fresh("first visit plays the daylight intro once, and it can be skipped", async ({ page }) => {
+  await page.goto("/");
+  const intro = page.getByRole("dialog", { name: "Ocean Pulse introduction" });
+  await expect(intro).toBeVisible();
+  await page.getByRole("button", { name: "Skip intro" }).click();
+  await expect(intro).toBeHidden();
+  await expect(page.getByRole("heading", { level: 1, name: /Surf\. Connect\. Protect\./ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("dialog", { name: "Ocean Pulse introduction" })).toHaveCount(0);
 });
 
 for (const path of ["/", "/explore", "/campaigns", "/gear/velo-gravel-grvl-af?level=expert", "/quest", "/challenges", "/surf/new", "/reports/new", "/me"]) {

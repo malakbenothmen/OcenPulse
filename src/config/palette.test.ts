@@ -6,28 +6,29 @@ const AA_LARGE = 3;
 
 describe("brand palette contrast (WCAG AA)", () => {
   it.each([
-    ["sand on navy", palette.sand, palette.navy],
-    ["aqua on navy", palette.aqua, palette.navy],
-    ["mist on navy", palette.mist, palette.navy],
-    ["white on navy", palette.white, palette.navy],
-    ["navy on sand", palette.navy, palette.sand],
-    ["navy on aqua", palette.navy, palette.aqua],
-    ["coral on navy", palette.coral, palette.navy],
+    ["ink on canvas", palette.ink, palette.canvas],
+    ["ink on paper", palette.ink, palette.paper],
+    ["muted on canvas", palette.muted, palette.canvas],
+    ["muted on paper", palette.muted, palette.paper],
+    ["teal on canvas", palette.teal, palette.canvas],
+    ["teal on paper", palette.teal, palette.paper],
+    ["coral on canvas", palette.coral, palette.canvas],
+    ["gold on canvas", palette.gold, palette.canvas],
+    ["white on water", palette.white, palette.water],
+    ["white on deep water", palette.white, palette.waterDeep],
+    ["white on teal (buttons)", palette.white, palette.teal],
   ])("%s passes AA for body text", (_label, fg, bg) => {
     expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(AA_BODY);
   });
 
-  it("ocean blue is restricted to large text / decoration on navy", () => {
-    const ratio = contrastRatio(palette.ocean, palette.navy);
+  it("bright teal is restricted to large display text and decoration", () => {
+    const ratio = contrastRatio(palette.tealBright, palette.canvas);
     expect(ratio).toBeLessThan(AA_BODY);
     expect(ratio).toBeGreaterThanOrEqual(AA_LARGE);
   });
 
   it("is symmetric and bounded", () => {
     expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 5);
-    expect(contrastRatio(palette.sand, palette.navy)).toBeCloseTo(
-      contrastRatio(palette.navy, palette.sand),
-      10,
-    );
+    expect(contrastRatio(palette.ink, palette.paper)).toBeCloseTo(contrastRatio(palette.paper, palette.ink), 10);
   });
 });

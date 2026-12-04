@@ -6,7 +6,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "rounded-card border border-white/10 bg-navy-800/60 p-5 backdrop-blur-sm sm:p-6",
+        "rounded-sm bg-paper p-5 text-ink sm:p-6",
         className,
       )}
       {...props}
@@ -15,16 +15,16 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
 }
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap [&_svg]:size-3",
+  "inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[0.68rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase [&_svg]:size-3",
   {
     variants: {
       tone: {
-        neutral: "bg-white/10 text-sand-100",
-        aqua: "bg-aqua-300/15 text-aqua-200",
-        sand: "bg-sand-100 text-navy-900",
-        coral: "bg-coral-400/15 text-coral-400",
-        sun: "bg-sun-300/15 text-sun-300",
-        outline: "border border-white/20 text-mist",
+        neutral: "bg-ink/[0.06] text-ink",
+        aqua: "bg-teal-600/10 text-teal-700",
+        sand: "bg-white text-ink",
+        coral: "bg-coral-600/10 text-coral-600",
+        sun: "bg-gold-300/30 text-gold-600",
+        outline: "border border-ink/25 text-ink-soft",
       },
     },
     defaultVariants: { tone: "neutral" },
@@ -55,10 +55,10 @@ export function Progress({ value, max, label, className }: ProgressProps) {
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={value}
-      className={cn("h-2.5 w-full overflow-hidden rounded-full bg-white/10", className)}
+      className={cn("h-1.5 w-full overflow-hidden bg-ink/10", className)}
     >
       <div
-        className="h-full rounded-full bg-gradient-to-r from-ocean-500 to-aqua-300 transition-[width] duration-700 ease-out"
+        className="h-full bg-gradient-to-r from-teal-600 to-teal-500 transition-[width] duration-700 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -66,5 +66,5 @@ export function Progress({ value, max, label, className }: ProgressProps) {
 }
 
 export function Skeleton({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("animate-pulse rounded-xl bg-white/8", className)} {...props} />;
+  return <div className={cn("animate-pulse bg-ink/[0.06]", className)} {...props} />;
 }

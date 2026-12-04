@@ -46,9 +46,9 @@ export function ProfileForm({ defaults, spots }: ProfileFormProps) {
                 avatar={avatar}
                 size="md"
                 label=""
-                className="transition-transform group-hover:scale-105 peer-checked:ring-2 peer-checked:ring-aqua-300 peer-checked:ring-offset-2 peer-checked:ring-offset-navy-900 peer-focus-visible:ring-2 peer-focus-visible:ring-sand-100"
+                className="transition-transform group-hover:scale-105 peer-checked:ring-2 peer-checked:ring-teal-600 peer-checked:ring-offset-2 peer-checked:ring-offset-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink"
               />
-              <span className="text-[11px] text-mist">{AVATAR_META[avatar].label}</span>
+              <span className="text-[11px] text-muted">{AVATAR_META[avatar].label}</span>
             </label>
           ))}
         </div>
@@ -67,18 +67,18 @@ export function ProfileForm({ defaults, spots }: ProfileFormProps) {
 
       <fieldset>
         <legend className="mb-1 text-sm font-medium">Gear knowledge level</legend>
-        <p className="mb-3 text-xs text-mist">Smart Gear adapts product sheets to this level.</p>
+        <p className="mb-3 text-xs text-muted">Smart Gear adapts product sheets to this level.</p>
         <div className="grid gap-2 sm:grid-cols-3">
           {GEAR_LEVELS.map((level) => (
             <label key={level} className="cursor-pointer">
               <input type="radio" name="gearLevel" value={level} defaultChecked={defaults.gearLevel === level} className="peer sr-only" />
               <span
                 className={cn(
-                  "block rounded-xl border border-white/12 p-3 transition-colors peer-checked:border-aqua-300 peer-checked:bg-aqua-300/10 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300",
+                  "block rounded-sm border border-line p-3 transition-colors peer-checked:border-teal-600 peer-checked:bg-teal-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600",
                 )}
               >
                 <span className="block text-sm font-medium capitalize">{level}</span>
-                <span className="block text-xs text-mist">{LEVEL_COPY[level]}</span>
+                <span className="block text-xs text-muted">{LEVEL_COPY[level]}</span>
               </span>
             </label>
           ))}

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { DEMO, signIn } from "./helpers";
 
 const PAGES = ["/", "/explore", "/campaigns", "/groups", "/challenges", "/gear", "/gear/velo-gravel-grvl-af?level=beginner", "/quest", "/surf/new", "/reports/new"];

@@ -12,17 +12,17 @@ export function MobileMenu() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger
-        className="inline-flex size-10 items-center justify-center rounded-full text-sand-100 hover:bg-white/10 lg:hidden"
+        className="inline-flex size-10 items-center justify-center text-ink hover:bg-paper lg:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 border-l border-white/10 bg-navy-900 p-6">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm" />
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 bg-white p-6 text-ink shadow-lift">
           <div className="flex items-center justify-between">
-            <Dialog.Title className="font-display text-xl">Navigate</Dialog.Title>
-            <Dialog.Close className="rounded-full p-2 hover:bg-white/10" aria-label="Close menu">
+            <Dialog.Title className="chapter-word text-3xl">Navigate</Dialog.Title>
+            <Dialog.Close className="p-2 hover:bg-paper" aria-label="Close menu">
               <X className="size-5" />
             </Dialog.Close>
           </div>

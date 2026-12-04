@@ -43,22 +43,22 @@ async function Challenge({ id }: { id: Promise<string> }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="rounded-card border border-white/10 bg-gradient-to-br from-sun-300/15 via-navy-800 to-navy-900 p-6 sm:p-10">
+      <header className="rounded-sm border border-line bg-gradient-to-br from-gold-300 via-paper to-paper p-6 sm:p-10">
         <div className="mb-3 flex flex-wrap gap-2">
           <Badge tone={phase === "active" ? "aqua" : "outline"}>{phase === "active" ? "Live" : phase === "upcoming" ? "Upcoming" : "Finished"}</Badge>
           {c.openToCommunity && <Badge tone="sun">Open to the community</Badge>}
           {c.isDemo && <Badge tone="outline">Demo data</Badge>}
         </div>
         <h1 className="font-display text-4xl sm:text-5xl">{c.title}</h1>
-        <p className="mt-3 text-lg text-sand-100/85">{meta.question}</p>
-        {c.description && <p className="mt-2 max-w-2xl text-mist">{c.description}</p>}
-        <p className="mt-4 text-sm text-mist">
+        <p className="mt-3 text-lg text-ink">{meta.question}</p>
+        {c.description && <p className="mt-2 max-w-2xl text-muted">{c.description}</p>}
+        <p className="mt-4 text-sm text-muted">
           Hosted by {c.hostName} · {formatDate(c.startsAt)} → {formatDate(c.endsAt)} · Goal: {c.goalTarget} {meta.unit}
         </p>
       </header>
 
       {invitations.map((inv) => (
-        <Card key={inv.groupId} className="flex flex-wrap items-center gap-4 border-sun-300/40">
+        <Card key={inv.groupId} className="flex flex-wrap items-center gap-4 border-gold-600/40">
           <p className="flex-1 text-sm">
             <strong>{inv.name}</strong> has been challenged by {c.hostName}. Do you accept?
           </p>
@@ -84,17 +84,17 @@ async function Challenge({ id }: { id: Promise<string> }) {
           <h2 id="board-heading" className="mb-1 font-display text-2xl">
             {c.results ? "Final ranking" : "Live leaderboard"}
           </h2>
-          <p className="mb-4 text-sm text-mist">{meta.rule}</p>
+          <p className="mb-4 text-sm text-muted">{meta.rule}</p>
           {live.standings.length === 0 ? (
-            <p className="text-sm text-mist">Waiting for groups to accept.</p>
+            <p className="text-sm text-muted">Waiting for groups to accept.</p>
           ) : (
             <ol className="flex flex-col gap-3">
               {live.standings.map((s) => (
                 <li key={s.groupId}>
                   <Card className="flex flex-col gap-3 p-4 sm:p-5">
                     <div className="flex items-center gap-3">
-                      <span className="flex size-9 items-center justify-center rounded-full bg-navy-950 font-display text-lg text-aqua-300">
-                        {s.rank === 1 && phase === "finished" ? <Crown className="size-5 text-sun-300" aria-label="Winner" /> : s.rank}
+                      <span className="flex size-9 items-center justify-center rounded-full bg-paper font-display text-lg text-teal-600">
+                        {s.rank === 1 && phase === "finished" ? <Crown className="size-5 text-gold-600" aria-label="Winner" /> : s.rank}
                       </span>
                       <span className="flex-1 font-medium">{s.name}</span>
                       <span className="font-display text-2xl tabular-nums">
@@ -109,14 +109,14 @@ async function Challenge({ id }: { id: Promise<string> }) {
             </ol>
           )}
           {c.participants.some((p) => p.status === "invited") && (
-            <p className="mt-3 text-xs text-mist">Pending invitation: {c.participants.filter((p) => p.status === "invited").map((p) => p.name).join(", ")}</p>
+            <p className="mt-3 text-xs text-muted">Pending invitation: {c.participants.filter((p) => p.status === "invited").map((p) => p.name).join(", ")}</p>
           )}
         </section>
         <Card className="flex flex-col gap-3 self-start">
           <h2 className="flex items-center gap-2 font-display text-lg">
-            <Sparkles className="size-5 text-aqua-300" aria-hidden /> Collective impact
+            <Sparkles className="size-5 text-teal-600" aria-hidden /> Collective impact
           </h2>
-          <p className="text-xs text-mist">Every group&apos;s verified actions combined — the ocean wins either way.</p>
+          <p className="text-xs text-muted">Every group&apos;s verified actions combined — the ocean wins either way.</p>
           <dl className="grid grid-cols-2 gap-3">
             {[
               ["Cleanup attendances", live.collective.attendedCleanups],
@@ -124,14 +124,14 @@ async function Challenge({ id }: { id: Promise<string> }) {
               ["Spots documented", live.collective.documentedSpots],
               ["Goals assessed", live.collective.campaignsAssessed],
             ].map(([label, value]) => (
-              <div key={label as string} className="flex flex-col rounded-xl bg-navy-950/50 p-3">
-                <dt className="text-xs text-mist">{label}</dt>
-                <dd className="order-first font-display text-2xl text-aqua-300 tabular-nums">{value}</dd>
+              <div key={label as string} className="flex flex-col rounded-sm bg-paper p-3">
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="order-first font-display text-2xl text-teal-600 tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>
-          {c.results && <p className="text-xs text-mist">Results frozen on {formatDate(c.results.finalizedAt)}.</p>}
-          <Link href="/challenges" className="text-sm text-aqua-300 hover:underline">
+          {c.results && <p className="text-xs text-muted">Results frozen on {formatDate(c.results.finalizedAt)}.</p>}
+          <Link href="/challenges" className="text-sm text-teal-600 hover:underline">
             All challenges →
           </Link>
         </Card>

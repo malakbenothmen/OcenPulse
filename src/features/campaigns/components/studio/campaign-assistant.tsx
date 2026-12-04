@@ -16,11 +16,11 @@ export function CampaignAssistant({ draft, apply }: { draft: Draft; apply: (patc
   const [pending, startTransition] = useTransition();
 
   return (
-    <section aria-labelledby="assistant-title" className="rounded-2xl border border-aqua-300/30 bg-aqua-300/5 p-4">
+    <section aria-labelledby="assistant-title" className="rounded-sm border border-teal-600/30 bg-teal-600/5 p-4">
       <h3 id="assistant-title" className="flex items-center gap-2 text-sm font-semibold">
-        <Sparkles className="size-4 text-aqua-300" aria-hidden /> Ocean Campaign Assistant
+        <Sparkles className="size-4 text-teal-600" aria-hidden /> Ocean Campaign Assistant
       </h3>
-      <p className="mt-1 mb-3 text-xs text-mist">Describe your idea in your own words. You review and edit everything before publishing.</p>
+      <p className="mt-1 mb-3 text-xs text-muted">Describe your idea in your own words. You review and edit everything before publishing.</p>
       <Textarea
         aria-label="Your campaign idea"
         className="min-h-20"
@@ -48,7 +48,7 @@ export function CampaignAssistant({ draft, apply }: { draft: Draft; apply: (patc
           <Sparkles /> {pending ? "Drafting…" : "Draft it for me"}
         </Button>
         {result && (
-          <span className="flex items-center gap-1 text-xs text-mist">
+          <span className="flex items-center gap-1 text-xs text-muted">
             {result.engine === "ai" ? <Bot className="size-3.5" aria-hidden /> : <FileText className="size-3.5" aria-hidden />}
             {result.engine === "ai" ? "AI-assisted" : "Rules-based"}
             {result.note ? ` · ${result.note}` : ""}
@@ -56,8 +56,8 @@ export function CampaignAssistant({ draft, apply }: { draft: Draft; apply: (patc
         )}
       </div>
       {result && (
-        <div className="mt-4 rounded-xl bg-navy-950/60 p-3">
-          <p className="mb-1 text-xs font-semibold text-aqua-200">Awareness post</p>
+        <div className="mt-4 rounded-sm bg-paper p-3">
+          <p className="mb-1 text-xs font-semibold text-teal-600">Awareness post</p>
           <p className="text-sm whitespace-pre-line">{result.data.awarenessPost}</p>
           <Button
             type="button"

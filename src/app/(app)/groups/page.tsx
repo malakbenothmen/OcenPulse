@@ -16,6 +16,7 @@ export default function GroupsPage() {
   return (
     <>
       <PageHeader
+        photo="sunset-surfers"
         eyebrow="Community"
         title="Groups"
         description="Clubs, associations and friends who organise campaigns and take on challenges together."
@@ -61,17 +62,17 @@ async function GroupList() {
       {groups.map((group) => (
         <li key={group.id}>
           <Link href={`/groups/${group.slug}`} className="group block h-full">
-            <Card className="flex h-full flex-col gap-3 transition-colors group-hover:border-aqua-300/50">
+            <Card className="flex h-full flex-col gap-3 transition-colors group-hover:border-teal-600/50">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-display text-xl text-sand-100">{group.name}</h2>
+                <h2 className="font-display text-xl text-ink">{group.name}</h2>
                 {group.visibility === "private" && (
                   <Badge tone="outline">
                     <Lock aria-hidden /> Invite only
                   </Badge>
                 )}
               </div>
-              <p className="line-clamp-2 flex-1 text-sm text-mist">{group.description || "No description yet."}</p>
-              <div className="flex flex-wrap gap-3 text-xs text-mist">
+              <p className="line-clamp-2 flex-1 text-sm text-muted">{group.description || "No description yet."}</p>
+              <div className="flex flex-wrap gap-3 text-xs text-muted">
                 <span className="flex items-center gap-1">
                   <UsersRound className="size-3.5" aria-hidden /> {pluralize(group.members, "member")}
                 </span>
@@ -95,20 +96,20 @@ async function GroupLeaderboard() {
   return (
     <Card>
       <h2 className="flex items-center gap-2 font-display text-lg">
-        <Trophy className="size-5 text-sun-300" aria-hidden /> This week&apos;s groups
+        <Trophy className="size-5 text-gold-600" aria-hidden /> This week&apos;s groups
       </h2>
-      <p className="mt-1 mb-4 text-xs text-mist">Validated points earned in group actions since Monday.</p>
+      <p className="mt-1 mb-4 text-xs text-muted">Validated points earned in group actions since Monday.</p>
       {rows.length === 0 ? (
-        <p className="text-sm text-mist">No validated group actions yet this week.</p>
+        <p className="text-sm text-muted">No validated group actions yet this week.</p>
       ) : (
         <ol className="flex flex-col gap-2">
           {rows.map((row, i) => (
             <li key={row.groupId} className="flex items-center gap-3 text-sm">
-              <span className="w-5 text-right font-display text-aqua-300">{i + 1}</span>
-              <Link href={`/groups/${row.slug}`} className="flex-1 truncate hover:text-aqua-300">
+              <span className="w-5 text-right font-display text-teal-600">{i + 1}</span>
+              <Link href={`/groups/${row.slug}`} className="flex-1 truncate hover:text-teal-600">
                 {row.name}
               </Link>
-              <span className="tabular-nums text-mist">{row.points} pts</span>
+              <span className="tabular-nums text-muted">{row.points} pts</span>
             </li>
           ))}
         </ol>

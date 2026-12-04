@@ -21,15 +21,15 @@ export function MemberList({
 }) {
   const isOwner = viewerRole === "owner";
   return (
-    <ul className="flex flex-col divide-y divide-white/8 rounded-card border border-white/10 bg-navy-800/40">
+    <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-paper">
       {members.map((m) => (
         <li key={m.userId} className="flex flex-wrap items-center gap-3 p-4">
           <AvatarChip avatar={m.avatar} size="sm" label="" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">
-              {m.name} {m.userId === viewerId && <span className="text-mist">(you)</span>}
+              {m.name} {m.userId === viewerId && <span className="text-muted">(you)</span>}
             </p>
-            <p className="text-xs text-mist">Joined {formatDate(m.joinedAt)}</p>
+            <p className="text-xs text-muted">Joined {formatDate(m.joinedAt)}</p>
           </div>
           <RoleBadge role={m.role} />
           {isOwner && m.userId !== viewerId && m.role !== "owner" && (

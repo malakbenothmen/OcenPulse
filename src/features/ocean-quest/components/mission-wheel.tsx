@@ -14,7 +14,7 @@ import { play } from "./sound";
 
 const MissionTable3D = dynamic(() => import("./mission-table-3d"), {
   ssr: false,
-  loading: () => <div className="size-full animate-pulse rounded-[2rem] bg-[#041420]" />,
+  loading: () => <div className="size-full animate-pulse rounded-sm bg-[#05303d]" />,
 });
 
 const COLORS: Record<MissionCategory, string> = {
@@ -28,11 +28,14 @@ const ORDER: MissionCategory[] = ["environmental", "learning", "community", "sur
 const LABELS = ORDER.map((c) => CATEGORY_LABEL[c].replace(" Mission", ""));
 const SEG = 360 / ORDER.length;
 
+// Rounded so server (Node) and browser trig agree during hydration.
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
 function arc(i: number) {
   const r = 100;
   const a0 = ((i * SEG - 90) * Math.PI) / 180;
   const a1 = (((i + 1) * SEG - 90) * Math.PI) / 180;
-  return `M0 0 L${r * Math.cos(a0)} ${r * Math.sin(a0)} A${r} ${r} 0 0 1 ${r * Math.cos(a1)} ${r * Math.sin(a1)} Z`;
+  return `M0 0 L${r3(r * Math.cos(a0))} ${r3(r * Math.sin(a0))} A${r} ${r} 0 0 1 ${r3(r * Math.cos(a1))} ${r3(r * Math.sin(a1))} Z`;
 }
 
 /** Flat SVG wheel: the fallback without WebGL or with reduced motion. */
@@ -57,10 +60,10 @@ function SvgWheel({ rotation, reduce }: { rotation: number; reduce: boolean }) {
           </g>
         ))}
         {Array.from({ length: 20 }, (_, i) => (
-          <circle key={i} cx={98 * Math.cos((i * 18 * Math.PI) / 180)} cy={98 * Math.sin((i * 18 * Math.PI) / 180)} r="2" fill="#FFD36E" />
+          <circle key={i} cx={r3(98 * Math.cos((i * 18 * Math.PI) / 180))} cy={r3(98 * Math.sin((i * 18 * Math.PI) / 180))} r="2" fill="#FFD36E" />
         ))}
       </motion.svg>
-      <div className="pointer-events-none absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-dashed border-aqua-300 bg-navy-900 text-xs font-bold tracking-widest text-aqua-300" aria-hidden>
+      <div className="pointer-events-none absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-dashed border-teal-600 bg-white text-xs font-bold tracking-widest text-teal-600" aria-hidden>
         SPIN
       </div>
     </div>
@@ -115,17 +118,17 @@ export function MissionWheel({ odds, spinsLeft }: { odds: Array<{ category: Miss
         {webgl ? (
           <>
             <MissionTable3D labels={LABELS} segment={segment} spinId={spinId} onSettled={reveal} />
-            <div className="pointer-events-none absolute inset-0 rounded-[2rem] shadow-[inset_0_0_80px_30px_#041420]" aria-hidden />
+            <div className="pointer-events-none absolute inset-0 rounded-sm shadow-[inset_0_0_80px_30px_#05303d]" aria-hidden />
           </>
         ) : (
           <SvgWheel rotation={rotation} reduce={reduce} />
         )}
       </div>
 
-      <Button size="lg" onClick={spin} disabled={busy || spinsLeft <= 0} className="h-14 rounded-full bg-gold-300 px-8 text-navy-900 shadow-[0_0_40px_rgba(243,201,105,0.35)] hover:bg-ivory">
+      <Button size="lg" onClick={spin} disabled={busy || spinsLeft <= 0} className="h-14 bg-gold-300 px-8 text-ink hover:bg-ink hover:text-white">
         <Dices /> {busy ? "Spinning…" : spinsLeft > 0 ? `Spin the wheel (${spinsLeft} left today)` : "No spins left today"}
       </Button>
-      <p className="text-center text-xs text-mist">Free to play. Nothing to bet, nothing to lose — every spin lands on a mission.</p>
+      <p className="text-center text-xs text-muted">Free to play. Nothing to bet, nothing to lose — every spin lands on a mission.</p>
 
       <div aria-live="polite" className="w-full">
         {result && (
@@ -133,11 +136,11 @@ export function MissionWheel({ odds, spinsLeft }: { odds: Array<{ category: Miss
             initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-gold-300/50 bg-gold-300/10 p-4 text-center shadow-[0_0_60px_rgba(243,201,105,0.15)]"
+            className="rounded-sm border border-gold-600/40 bg-gold-300/20 p-4 text-center shadow-[0_0_60px_rgba(243,201,105,0.15)]"
           >
-            <p className="font-mono text-[11px] font-semibold tracking-[0.3em] text-gold-300 uppercase">Jackpot! New mission</p>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.3em] text-gold-600 uppercase">Jackpot! New mission</p>
             <p className="mt-1 font-display text-xl">{result.title}</p>
-            <p className="mt-1 text-sm text-mist">{result.description}</p>
+            <p className="mt-1 text-sm text-muted">{result.description}</p>
             <Button asChild size="sm" className="mt-3">
               <Link href={result.href}>Go · +{result.points} pts</Link>
             </Button>
@@ -146,16 +149,16 @@ export function MissionWheel({ odds, spinsLeft }: { odds: Array<{ category: Miss
       </div>
 
       <table className="w-full text-sm">
-        <caption className="mb-2 text-left text-xs text-mist">Your odds (personalised: areas you explored least weigh more)</caption>
+        <caption className="mb-2 text-left text-xs text-muted">Your odds (personalised: areas you explored least weigh more)</caption>
         <tbody>
           {odds.map((o) => (
-            <tr key={o.category} className="border-t border-white/8">
+            <tr key={o.category} className="border-t border-line">
               <th scope="row" className="py-1.5 text-left font-normal">
                 <span className="mr-2 inline-block size-2.5 rounded-sm align-middle" style={{ background: COLORS[o.category] }} aria-hidden />
                 {CATEGORY_LABEL[o.category]}
               </th>
               <td className="py-1.5 text-right tabular-nums">
-                <span className="mr-3 inline-block h-1.5 w-20 overflow-hidden rounded-full bg-white/10 align-middle" aria-hidden>
+                <span className="mr-3 inline-block h-1.5 w-20 overflow-hidden rounded-full bg-paper align-middle" aria-hidden>
                   <span className="block h-full rounded-full" style={{ width: `${o.probability * 100}%`, background: COLORS[o.category] }} />
                 </span>
                 {(o.probability * 100).toFixed(0)}%

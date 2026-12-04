@@ -3,23 +3,28 @@ import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
+/*
+ * Square, uppercase, widely tracked — the "ALL STORIES" button of the reference.
+ * primary: solid ink · secondary/outline: thin ink outline · water: teal fill.
+ */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-200 select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-none text-[0.72rem] font-bold tracking-[0.16em] whitespace-nowrap uppercase transition-[background-color,color,border-color,box-shadow,transform] duration-200 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-aqua-300 text-navy-900 hover:bg-aqua-200 hover:shadow-glow",
-        secondary: "border border-white/15 bg-navy-800 text-sand-100 hover:border-aqua-300/60 hover:bg-navy-700",
-        outline: "border border-aqua-300/50 text-aqua-300 hover:bg-aqua-300/10",
-        ghost: "text-sand-100 hover:bg-white/8",
-        sand: "bg-sand-100 text-navy-900 hover:bg-white",
-        danger: "bg-coral-400 text-navy-900 hover:bg-coral-400/85",
-        link: "rounded-none px-0 text-aqua-300 underline-offset-4 hover:underline",
+        primary: "bg-ink text-white hover:bg-teal-600",
+        secondary: "border border-ink/80 bg-transparent text-ink hover:bg-ink hover:text-white",
+        outline: "border border-ink/80 bg-transparent text-ink hover:bg-ink hover:text-white",
+        ghost: "text-ink hover:bg-paper",
+        sand: "bg-white text-ink hover:bg-paper",
+        water: "bg-teal-600 text-white hover:bg-teal-700",
+        danger: "bg-coral-600 text-white hover:bg-coral-600/90",
+        link: "px-0 tracking-[0.12em] text-teal-600 underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-5 text-sm",
-        lg: "h-13 px-7 text-base",
+        sm: "h-9 px-4",
+        md: "h-11 px-6",
+        lg: "h-13 px-8 text-[0.78rem]",
         icon: "size-10",
       },
     },
@@ -32,5 +37,5 @@ type ButtonProps = ComponentProps<"button"> &
 
 export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
-  return <Comp className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+  return <Comp data-variant={variant ?? "primary"} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }

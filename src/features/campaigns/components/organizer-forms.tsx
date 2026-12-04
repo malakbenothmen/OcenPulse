@@ -98,7 +98,7 @@ export function DeclareImpactForm({
           {WASTE_CATEGORIES.map((cat) => (
             <label key={cat} className="cursor-pointer">
               <input type="checkbox" name="wasteCategories[]" value={cat} defaultChecked={defaults.wasteCategories.includes(cat)} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-white/15 px-3 py-1.5 text-sm peer-checked:border-aqua-300 peer-checked:bg-aqua-300/15 peer-checked:text-aqua-200 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+              <span className="inline-block rounded-full border border-line px-3 py-1.5 text-sm peer-checked:border-teal-600 peer-checked:bg-teal-600/15 peer-checked:text-teal-600 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
                 {WASTE_LABEL[cat]}
               </span>
             </label>

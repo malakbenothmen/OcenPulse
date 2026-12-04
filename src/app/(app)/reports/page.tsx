@@ -17,6 +17,7 @@ export default function ReportsPage({ searchParams }: PageProps<"/reports">) {
   return (
     <>
       <PageHeader
+        photo="plastic-beach"
         eyebrow="Environmental reporting"
         title="Community observations"
         description="What surfers and beach-goers see on the coast, confirmed by the community."
@@ -49,7 +50,7 @@ async function Reports({ category: categoryPromise }: { category: Promise<Report
             aria-current={c === category ? "page" : undefined}
             className={cn(
               "rounded-full border px-3 py-1.5 text-sm",
-              c === category ? "border-aqua-300 bg-aqua-300/15 text-aqua-200" : "border-white/15 text-mist hover:text-sand-100",
+              c === category ? "border-teal-600 bg-teal-600/15 text-teal-600" : "border-line text-muted hover:text-ink",
             )}
           >
             {c ? CATEGORY_META[c].label : "All"}
@@ -67,15 +68,15 @@ async function Reports({ category: categoryPromise }: { category: Promise<Report
           <ul className="flex max-h-[36rem] flex-col gap-3 overflow-y-auto pr-1">
             {reports.map((r) => (
               <li key={r.id}>
-                <Link href={`/reports/${r.id}`} className="block rounded-2xl border border-white/10 bg-navy-800/50 p-4 hover:border-aqua-300/50">
+                <Link href={`/reports/${r.id}`} className="block rounded-sm border border-line bg-paper p-4 hover:border-teal-600/50">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium">{CATEGORY_META[r.category].label}</span>
                     <Badge tone={r.status === "unverified" ? "outline" : "aqua"}>{STATUS_LABEL[r.status]}</Badge>
                     {r.hazardous && <Badge tone="coral">Hazard</Badge>}
                     {r.isDemo && <Badge tone="outline">Demo</Badge>}
                   </div>
-                  <p className="line-clamp-2 text-sm text-mist">{r.description}</p>
-                  <p className="mt-2 text-xs text-mist">
+                  <p className="line-clamp-2 text-sm text-muted">{r.description}</p>
+                  <p className="mt-2 text-xs text-muted">
                     {formatDateTime(r.observedAt)}
                     {r.spotName ? ` · ${r.spotName}` : ""}
                   </p>

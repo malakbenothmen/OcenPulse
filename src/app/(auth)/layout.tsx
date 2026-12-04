@@ -12,7 +12,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
       />
       <div className="relative w-full max-w-md">
         <Logo className="mb-8 justify-center" />
-        <div className="rounded-card border border-white/10 bg-navy-900/80 p-6 shadow-glow backdrop-blur-md sm:p-8">
+        <div className="rounded-sm border border-line bg-white p-6 shadow-glow backdrop-blur-md sm:p-8">
           {children}
         </div>
       </div>

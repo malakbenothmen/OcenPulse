@@ -32,9 +32,9 @@ async function JoinCard({ code: codePromise }: { code: Promise<string> }) {
   if (!group) notFound();
   return (
     <Card className="flex flex-col items-center gap-4 text-center">
-      <UsersRound className="size-10 text-aqua-300" aria-hidden />
+      <UsersRound className="size-10 text-teal-600" aria-hidden />
       <h1 className="font-display text-3xl">Join {group.name}?</h1>
-      {group.description && <p className="text-sm text-mist">{group.description}</p>}
+      {group.description && <p className="text-sm text-muted">{group.description}</p>}
       <ActionButton action={joinByInviteAction.bind(null, { code })} size="lg">
         Accept invitation
       </ActionButton>

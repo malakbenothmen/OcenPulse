@@ -49,7 +49,7 @@ function Chips({ name, options, labels, selected }: { name: string; options: rea
       {options.map((opt) => (
         <label key={opt} className="cursor-pointer">
           <input type="checkbox" name={`${name}[]`} value={opt} defaultChecked={selected.includes(opt)} className="peer sr-only" />
-          <span className="inline-block rounded-full border border-white/15 px-3 py-1.5 text-sm peer-checked:border-aqua-300 peer-checked:bg-aqua-300/15 peer-checked:text-aqua-200 peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-300">
+          <span className="inline-block rounded-full border border-line px-3 py-1.5 text-sm peer-checked:border-teal-600 peer-checked:bg-teal-600/15 peer-checked:text-teal-600 peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600">
             {labels[opt]}
           </span>
         </label>
@@ -103,9 +103,9 @@ export function SessionForm({
           <Input {...fieldAria("end", errors.endedAt)} type="time" value={times.end} onChange={(e) => setTimes((t) => ({ ...t, end: e.target.value }))} required />
         </Field>
       </div>
-      <p className="flex items-center gap-2 text-sm text-mist" aria-live="polite">
-        <Timer className="size-4 text-aqua-300" aria-hidden />
-        Duration: <strong className="text-sand-100 tabular-nums">{minutes && minutes > 0 ? formatDuration(minutes) : "--:--"}</strong>
+      <p className="flex items-center gap-2 text-sm text-muted" aria-live="polite">
+        <Timer className="size-4 text-teal-600" aria-hidden />
+        Duration: <strong className="text-ink tabular-nums">{minutes && minutes > 0 ? formatDuration(minutes) : "--:--"}</strong>
       </p>
 
       <fieldset>
@@ -138,7 +138,7 @@ export function SessionForm({
         <Textarea {...fieldAria("conditionsNote")} className="min-h-20" maxLength={500} defaultValue={defaults.conditionsNote ?? ""} />
       </Field>
 
-      <details className="rounded-2xl border border-white/10 p-4 open:bg-navy-950/40">
+      <details className="rounded-sm border border-line p-4 open:bg-paper">
         <summary className="cursor-pointer text-sm font-medium">Surfrider details (optional) — attendance and products used</summary>
         <div className="mt-4 flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -157,7 +157,7 @@ export function SessionForm({
           <fieldset>
             <legend className="mb-2 text-sm">Products you used today</legend>
             <Chips name="productsUsed" options={PRODUCTS} labels={PRODUCT_LABEL} selected={defaults.productsUsed ?? []} />
-            <p className="mt-2 text-xs text-mist">Helps Surfrider study what enters the water. Exported anonymously.</p>
+            <p className="mt-2 text-xs text-muted">Helps Surfrider study what enters the water. Exported anonymously.</p>
           </fieldset>
         </div>
       </details>

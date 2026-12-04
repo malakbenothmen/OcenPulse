@@ -40,7 +40,7 @@ async function Manage({ id }: { id: Promise<string> }) {
 
   return (
     <>
-      <Link href={`/campaigns/${c.id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-mist hover:text-aqua-300">
+      <Link href={`/campaigns/${c.id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-teal-600">
         <ArrowLeft className="size-4" aria-hidden /> Back to campaign
       </Link>
       <PageHeader eyebrow="Organizer tools" title={c.title} description="Manage registrations, confirm attendance and keep everyone informed." />
@@ -49,7 +49,7 @@ async function Manage({ id }: { id: Promise<string> }) {
           <h2 id="participants-heading" className="mb-1 font-display text-2xl">
             Participants ({c.participants.length}/{c.maxParticipants})
           </h2>
-          <p className="mb-4 text-sm text-mist">
+          <p className="mb-4 text-sm text-muted">
             {started
               ? "Confirm who attended: it validates their engagement points. You cannot confirm your own attendance."
               : "Attendance can be confirmed once the campaign has started."}
@@ -57,7 +57,7 @@ async function Manage({ id }: { id: Promise<string> }) {
           {c.participants.length === 0 ? (
             <EmptyState title="No registrations yet" description="Share the campaign with your group." />
           ) : (
-            <ul className="flex flex-col divide-y divide-white/8 rounded-card border border-white/10 bg-navy-800/40">
+            <ul className="flex flex-col divide-y divide-line rounded-sm border border-line bg-paper">
               {c.participants.map((p) => (
                 <li key={p.userId} className="flex flex-wrap items-center gap-3 p-4">
                   <AvatarChip avatar={p.avatar} size="sm" label="" />
@@ -86,7 +86,7 @@ async function Manage({ id }: { id: Promise<string> }) {
           )}
           {started && (
             <p className="mt-4 text-sm">
-              <Link href={`/campaigns/${c.id}/impact`} className="text-aqua-300 underline-offset-4 hover:underline">
+              <Link href={`/campaigns/${c.id}/impact`} className="text-teal-600 underline-offset-4 hover:underline">
                 Record the campaign results →
               </Link>
             </p>

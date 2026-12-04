@@ -8,15 +8,15 @@ export const metadata = { title: "Lost at sea" };
 export default function NotFound() {
   return (
     <main id="main" className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-24 text-center">
-      <div className="relative flex h-56 w-40 rotate-[-6deg] flex-col justify-between rounded-2xl border border-aqua-300/40 bg-gradient-to-br from-navy-800 to-navy-950 p-4 shadow-glow">
-        <span className="text-left font-display text-3xl text-coral-400">4</span>
+      <div className="relative flex h-56 w-40 rotate-[-6deg] flex-col justify-between rounded-sm border border-teal-600/40 bg-gradient-to-br from-paper to-paper p-4 shadow-glow">
+        <span className="text-left font-display text-3xl text-coral-600">4</span>
         <LogoMark className="mx-auto size-16" />
-        <span className="rotate-180 text-left font-display text-3xl text-coral-400">4</span>
+        <span className="rotate-180 text-left font-display text-3xl text-coral-600">4</span>
       </div>
       <div className="max-w-md">
-        <p className="text-xs font-semibold tracking-[0.25em] text-aqua-300 uppercase">Lost at sea · 404</p>
-        <h1 className="mt-3 font-display text-4xl text-sand-100">This card isn&apos;t in the deck.</h1>
-        <p className="mt-3 text-mist">
+        <p className="text-xs font-semibold tracking-[0.25em] text-teal-600 uppercase">Lost at sea · 404</p>
+        <h1 className="mt-3 font-display text-4xl text-ink">This card isn&apos;t in the deck.</h1>
+        <p className="mt-3 text-muted">
           The tide carried this page away. No chips lost — in Ocean Pulse the house always protects the
           ocean, never your points.
         </p>
