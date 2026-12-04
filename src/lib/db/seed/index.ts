@@ -1,8 +1,9 @@
 import { eq, inArray, sql } from "drizzle-orm";
 import { hashPassword } from "@/lib/auth/password";
-import { campaigns, environmentalReports, groups, profiles, spots, users } from "../schema";
+import { campaigns, challenges, environmentalReports, groups, profiles, spots, users } from "../schema";
 import type { Db } from "../types";
 import { seedCampaigns } from "./campaigns";
+import { seedChallenges } from "./challenges";
 import { DEMO_PASSWORD, DEMO_USERS } from "./demo-accounts";
 import { seedGroups } from "./groups";
 import { seedObservations } from "./observations";
@@ -25,6 +26,8 @@ const hasDemoGroups = async (db: Db) =>
   (await db.select({ id: groups.id }).from(groups).where(eq(groups.slug, "hammamet-ocean-guardians"))).length > 0;
 const hasDemoCampaigns = async (db: Db) =>
   (await db.select({ id: campaigns.id }).from(campaigns).where(eq(campaigns.isDemo, true)).limit(1)).length > 0;
+const hasDemoChallenges = async (db: Db) =>
+  (await db.select({ id: challenges.id }).from(challenges).where(eq(challenges.isDemo, true)).limit(1)).length > 0;
 const hasDemoObservations = async (db: Db) =>
   (await db.select({ id: environmentalReports.id }).from(environmentalReports).where(eq(environmentalReports.isDemo, true)).limit(1)).length > 0;
 
@@ -79,4 +82,5 @@ export async function seedIfEmpty(db: Db, now = new Date()): Promise<void> {
   }
   if (!(await hasDemoCampaigns(db))) await seedCampaigns(ctx);
   if (!(await hasDemoObservations(db))) await seedObservations(ctx);
+  if (!(await hasDemoChallenges(db))) await seedChallenges(ctx);
 }

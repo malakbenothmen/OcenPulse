@@ -48,3 +48,17 @@ describe("demo observations", () => {
     expect(sessions.length).toBeGreaterThanOrEqual(18); // capped at 3 points/day, but sessions are all stored
   });
 });
+
+describe("demo challenges", () => {
+  it("seeds live, finished (frozen), open and pending challenges", async () => {
+    const db = await createTestDb();
+    await seedIfEmpty(db);
+    const { challenges, challengeParticipants } = await import("../schema");
+    const rows = await db.select({ results: challenges.results, open: challenges.openToCommunity }).from(challenges);
+    const invites = await db.select({ status: challengeParticipants.status }).from(challengeParticipants);
+    expect(rows).toHaveLength(4);
+    expect(rows.filter((r) => r.results !== null)).toHaveLength(1);
+    expect(rows.some((r) => r.open)).toBe(true);
+    expect(invites.some((i) => i.status === "invited")).toBe(true);
+  });
+});

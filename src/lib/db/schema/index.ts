@@ -4,3 +4,4 @@ export * from "./groups";
 export * from "./gamification";
 export * from "./campaigns";
 export * from "./observations";
+export * from "./challenges";
