@@ -4,7 +4,7 @@ const envSchema = z.object({
   DATA_DIR: z.string().default(".data"),
   DATABASE_URL: z.url().optional(),
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
-  AI_MODEL: z.string().default("claude-haiku-5-5"),
+  AI_MODEL: z.string().default("claude-opus-5-5"),
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(15_000),
   SEED_DEMO_DATA: z
     .enum(["true", "false"])

@@ -43,6 +43,13 @@
       "when": 1796338806335,
       "tag": "0005_challenges",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796344637349,
+      "tag": "0006_ai_generations",
+      "breakpoints": true
     }
   ]
 }
