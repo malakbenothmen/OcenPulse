@@ -221,6 +221,16 @@ export const joinCampaignAction = authedAction(joinCampaignInput, async ({ campa
 - **FR/EN language toggle.**
 - **Moderation back-office** beyond organizer verification and the two-person rule.
 
+## Delivered (V1, 2026-12-04)
+
+Implemented as specified, with these recorded deviations:
+- **No `products` table:** Smart Gear reads `data/catalog/*.json` directly, with per-fact provenance ([ADR 0007](../docs/adr/0007-smart-gear-data-source.md)).
+- **No GSAP:** motion covers the reveals, parallax, layout transitions and wheel.
+- **Maps:** CARTO tiles now require an API key, so the map uses OpenStreetMap tiles darkened with CSS.
+- **Build order:** challenges were built after sessions and reports, because Ocean Explorer scoring depends on them.
+- **Success criterion 8:** the 3D scene is lazy, gated on WebGL and reduced motion, and paused off-screen, but **no Lighthouse score was measured**.
+- **AI:** no API key was available during the build, so the rules-based fallbacks are what the tests and demo exercise; the Claude adapter compiles against the installed SDK types but has not been called live.
+
 ## Resolved Questions
 
 1. `velo.json`: provided and inspected (see Ground truth).

@@ -109,74 +109,74 @@ feature to be integrated and discoverable.
 The full detail is in [todo.md](todo.md).
 
 ### Phase 0: Foundation (M1)
-- [ ] T1 Scaffold + tooling + git
-- [ ] T2 DB spike: Drizzle + PGlite in Next dev **and** build (highest risk, done first)
-- [ ] T3 Errors, env, action wrapper, app shell, nav, 404
+- [x] T1 Scaffold + tooling + git
+- [x] T2 DB spike: Drizzle + PGlite in Next dev **and** build (highest risk, done first)
+- [x] T3 Errors, env, action wrapper, app shell, nav, 404
 
 ### Checkpoint A: Foundation
-- [ ] `typecheck`, `lint`, `test` and `build` are green; the app shell renders on mobile and desktop
+- [x] `typecheck`, `lint`, `test` and `build` are green; the app shell renders on mobile and desktop
 
 ### Phase 1: Identity and community (M1)
-- [ ] T4 Sign-up / sign-in / sign-out + sessions + rate limit
-- [ ] T5 Profile + seed framework (`db:seed`, `db:reset`) + demo users and spots
-- [ ] T6 Gamification core (ledger, levels, badges, notifications)
-- [ ] T7 Groups (create, roles, invite, join, transfer)
+- [x] T4 Sign-up / sign-in / sign-out + sessions + rate limit
+- [x] T5 Profile + seed framework (`db:seed`, `db:reset`) + demo users and spots
+- [x] T6 Gamification core (ledger, levels, badges, notifications)
+- [x] T7 Groups (create, roles, invite, join, transfer)
 
 ### Checkpoint B
-- [ ] Sign up → create group → invite link → second user joins works by hand; integration tests are green
+- [x] Sign up → create group → invite link → second user joins works by hand; integration tests are green
 
 ### Phase 2: Campaigns (M1)
-- [ ] T8 Campaign service (create, publish, join, leave, capacity)
-- [ ] T9 Uploads (validated images)
-- [ ] T10 Campaign Studio (guided steps, preview, safety)
-- [ ] T11 Campaign detail page (map, progress, share, updates)
-- [ ] T12 Organizer tools (attendance → points, updates)
-- [ ] T13 Impact report (two-person verification)
-- [ ] T14 Campaign feed
+- [x] T8 Campaign service (create, publish, join, leave, capacity)
+- [x] T9 Uploads (validated images)
+- [x] T10 Campaign Studio (guided steps, preview, safety)
+- [x] T11 Campaign detail page (map, progress, share, updates)
+- [x] T12 Organizer tools (attendance → points, updates)
+- [x] T13 Impact report (two-person verification)
+- [x] T14 Campaign feed
 
 ### Checkpoint C
-- [ ] Create → join → attendance → impact declared → verified works end to end; points validated
+- [x] Create → join → attendance → impact declared → verified works end to end; points validated
 
 ### Phase 3: Challenges (M1)
-- [ ] T15 Challenge scoring domain (pure, tested)
-- [ ] T16 Challenge flows + leaderboard + frozen summary
+- [x] T15 Challenge scoring domain (pure, tested)
+- [x] T16 Challenge flows + leaderboard + frozen summary
 
 ### Checkpoint D: M1 shipped
-- [ ] Gate green; demo scenes 2–6 work; commit tagged `m1`
+- [x] Gate green; demo scenes 2–6 work; commit tagged `m1`
 
 ### Phase 4: Surfrider (M2)
-- [ ] T17 Surf session tracker
-- [ ] T18 Environmental reports + map + confirmations
-- [ ] T19 Explore dashboard + CSV export
+- [x] T17 Surf session tracker
+- [x] T18 Environmental reports + map + confirmations
+- [x] T19 Explore dashboard + CSV export
 
 ### Checkpoint E: M2 shipped
-- [ ] Gate green; dashboard numbers match the seeded data; commit tagged `m2`
+- [x] Gate green; dashboard numbers match the seeded data; commit tagged `m2`
 
 ### Phase 5: AI + Smart Gear (M3)
-- [ ] T20 AI engine core
-- [ ] T21 Decathlon adapter, sections, size matrix, complexity
-- [ ] T22 Adaptive product sheet + catalog + level switch
-- [ ] T23 Smart Description AI + grounding guard + compare
-- [ ] T24 AI wiring: Campaign Assistant, Challenge Generator, Ocean Insights
+- [x] T20 AI engine core
+- [x] T21 Decathlon adapter, sections, size matrix, complexity
+- [x] T22 Adaptive product sheet + catalog + level switch
+- [x] T23 Smart Description AI + grounding guard + compare
+- [x] T24 AI wiring: Campaign Assistant, Challenge Generator, Ocean Insights
 
 ### Phase 6: Ocean Quest (M3)
-- [ ] T25 Missions + activity events + Mission Wheel
-- [ ] T26 Mystery Cards + Community Jackpot
-- [ ] T27 Casino extras
+- [x] T25 Missions + activity events + Mission Wheel
+- [x] T26 Mystery Cards + Community Jackpot
+- [x] T27 Casino extras
 
 ### Checkpoint F: M3 shipped
-- [ ] Gate green; demo scenes 7–8 work; commit tagged `m3`
+- [x] Gate green; demo scenes 7–8 work; commit tagged `m3`
 
 ### Phase 7: Premium + ship (M4)
-- [ ] T28 Landing (3D hero, parallax, live stats)
-- [ ] T29 Motion polish + page transitions
-- [ ] T30 Demo data review + `supabase/rls.sql`
-- [ ] T31 Playwright e2e (11 flows + demo script)
-- [ ] T32 Accessibility + performance audit and fixes
-- [ ] T33 Docs: README, `.env.example`, ARCHITECTURE, ADRs, JURY_GUIDE, DEMO_SCRIPT
+- [x] T28 Landing (3D hero, parallax, live stats)
+- [x] T29 Motion polish + page transitions
+- [x] T30 Demo data review + `supabase/rls.sql`
+- [x] T31 Playwright e2e (11 flows + demo script)
+- [x] T32 Accessibility + performance audit and fixes
+- [x] T33 Docs: README, `.env.example`, ARCHITECTURE, ADRs, JURY_GUIDE, DEMO_SCRIPT
 
 ### Checkpoint G: Complete
-- [ ] All spec success criteria verified with evidence
+- [x] All spec success criteria verified with evidence
 
 ## Risks and Mitigations
 
