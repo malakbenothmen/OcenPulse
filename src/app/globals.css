@@ -74,3 +74,12 @@ body {
 .leaflet-container {
   font-family: var(--font-sans);
 }
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
