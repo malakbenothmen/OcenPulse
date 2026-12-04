@@ -1,4 +1,4 @@
-import { Download, Megaphone, TriangleAlert, Waves } from "lucide-react";
+import { Bot, Download, FileText, Megaphone, Sparkles, TriangleAlert, Waves } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BarList } from "@/components/shared/charts/bar-list";
@@ -13,6 +13,8 @@ import { ObservationDisclaimer } from "@/features/environmental-reports/componen
 import { CATEGORY_META } from "@/features/environmental-reports/domain";
 import { formatDuration } from "@/features/surf-sessions/domain";
 import { getDb } from "@/lib/db/client";
+import { runAi } from "@/services/ai";
+import { insightsTask } from "@/services/ai/modules/insights";
 import { formatDate } from "@/lib/utils";
 
 export const metadata = { title: "Explore" };
@@ -42,6 +44,9 @@ export default function ExplorePage() {
       <div className="flex flex-col gap-6">
         <Suspense fallback={<Skeleton className="h-28" />}>
           <Kpis />
+        </Suspense>
+        <Suspense fallback={<Skeleton className="h-36" />}>
+          <Insights />
         </Suspense>
         <Suspense fallback={<Skeleton className="h-[26rem]" />}>
           <CoastMap />
@@ -82,12 +87,57 @@ async function Kpis() {
   );
 }
 
+/** Ocean Insights: a readable synthesis of the aggregates above (AI with a rules fallback). */
+async function Insights() {
+  const db = await getDb();
+  const [t, weeks, categories, spots, split] = await Promise.all([getTotals(db), getWeeklyActivity(db, 2), getCategoryBreakdown(db), getTopSpots(db, 1), getImpactSplit(db)]);
+  const [lastWeek, thisWeek] = weeks;
+  const result = await runAi(
+    insightsTask({
+      sessions: t.sessions,
+      observations: t.observations,
+      confirmedObservations: t.confirmedObservations,
+      activeMembers: t.activeMembers,
+      topCategory: categories[0] ? { label: CATEGORY_META[categories[0].category].label, count: categories[0].count } : null,
+      topSpot: spots[0] ? { label: spots[0].name, total: spots[0].sessions + spots[0].reports } : null,
+      thisWeek: { sessions: thisWeek?.sessions ?? 0, observations: thisWeek?.observations ?? 0 },
+      lastWeek: { sessions: lastWeek?.sessions ?? 0, observations: lastWeek?.observations ?? 0 },
+      verifiedBags: split.find((s) => s.status === "verified")?.bags ?? 0,
+      declaredBags: split.find((s) => s.status === "declared")?.bags ?? 0,
+    }),
+  );
+  return (
+    <Card className="border-aqua-300/25 bg-gradient-to-br from-ocean-500/20 via-navy-800/60 to-navy-800/60">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 font-display text-xl">
+          <Sparkles className="size-5 text-aqua-300" aria-hidden /> Ocean Insights
+        </h2>
+        <span className="flex items-center gap-1 text-xs text-mist">
+          {result.engine === "ai" ? <Bot className="size-3.5" aria-hidden /> : <FileText className="size-3.5" aria-hidden />}
+          {result.engine === "ai" ? "AI-written from the figures below" : "Rules-based summary of the figures below"}
+        </span>
+      </div>
+      <p className="mt-3 text-lg">{result.data.headline}</p>
+      <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-mist">
+        {result.data.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 async function CoastMap() {
   const { reports, upcoming } = await getMapLayers(await getDb());
   return (
     <Card className="p-0 sm:p-0">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
-        <h2 className="font-display text-xl">Observations & upcoming campaigns</h2>
+        <h2 className="font-display text-xl">
+          Observations & upcoming campaigns{" "}
+          <Link href="/reports" className="ml-2 text-sm font-normal text-aqua-300 hover:underline">
+            All observations →
+          </Link>
+        </h2>
         <ul className="flex gap-4 text-xs text-mist">
           <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-coral-400" aria-hidden /> Observation</li>
           <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-sun-300" aria-hidden /> Upcoming campaign</li>

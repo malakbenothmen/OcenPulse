@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useState } from "react";
 import { FormMessage } from "@/components/shared/form-message";
 import { Button } from "@/components/ui/button";
@@ -8,6 +7,7 @@ import { Field, fieldAria, Input, Select, Textarea } from "@/components/ui/form-
 import { fieldErrorsOf, useFormAction } from "@/hooks/use-form-action";
 import { CHALLENGE_TEMPLATES, TEMPLATE_META, type ChallengeTemplate } from "../domain/templates";
 import { createChallengeAction } from "../server/actions";
+import { ChallengeGenerator } from "./challenge-generator";
 
 export type ChallengeDraft = { template: ChallengeTemplate; title: string; description: string; goalTarget: number; days: number };
 
@@ -16,11 +16,9 @@ const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 export function ChallengeForm({
   myGroups,
   otherGroups,
-  renderGenerator,
 }: {
   myGroups: Array<{ id: string; name: string }>;
   otherGroups: Array<{ id: string; name: string }>;
-  renderGenerator?: (apply: (d: ChallengeDraft) => void, hostGroupId: string) => ReactNode;
 }) {
   const today = new Date();
   const [draft, setDraft] = useState<ChallengeDraft>({ template: "beach_guardians", title: TEMPLATE_META.beach_guardians.name, description: "", goalTarget: 10, days: 14 });
@@ -47,7 +45,7 @@ export function ChallengeForm({
         </Select>
       </Field>
 
-      {renderGenerator?.((d) => setDraft(d), hostGroupId)}
+      <ChallengeGenerator hostGroupId={hostGroupId} days={draft.days} apply={(d) => setDraft(d)} />
 
       <fieldset>
         <legend className="mb-3 text-sm font-medium">Challenge type</legend>

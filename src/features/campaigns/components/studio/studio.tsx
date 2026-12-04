@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Rocket } from "lucide-react";
-import { useEffect, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import type { SpotOption } from "@/features/spots/server/queries";
 import { cn } from "@/lib/utils";
 import { createCampaignAction } from "../../server/actions";
+import { CampaignAssistant } from "./campaign-assistant";
 import { emptyDraft, stepOfField, stepsFor, validateStep, type Draft, type DraftErrors, type StepId } from "./draft";
 import { CoverStep, GoalStep, MissionStep, PlaceStep, PreviewStep, SafetyStep, TypeStep } from "./studio-steps";
 
@@ -34,11 +35,9 @@ type StudioProps = {
   groups: Array<{ id: string; name: string }>;
   spots: SpotOption[];
   initialGroupId: string;
-  /** Optional AI helper rendered in the Mission step (receives the setter). */
-  renderAssistant?: (apply: (patch: Partial<Draft>) => void, draft: Draft) => ReactNode;
 };
 
-export function CampaignStudio({ groups, spots, initialGroupId, renderAssistant }: StudioProps) {
+export function CampaignStudio({ groups, spots, initialGroupId }: StudioProps) {
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(initialGroupId));
   const [stepIndex, setStepIndex] = useState(0);
   const [errors, setErrors] = useState<DraftErrors>({});
@@ -126,7 +125,7 @@ export function CampaignStudio({ groups, spots, initialGroupId, renderAssistant 
           {STEP_TITLE[step]}
         </h2>
         {step === "type" && <TypeStep draft={draft} errors={errors} set={set} groups={groups} />}
-        {step === "mission" && <MissionStep draft={draft} errors={errors} set={set} assistant={renderAssistant?.(apply, draft)} />}
+        {step === "mission" && <MissionStep draft={draft} errors={errors} set={set} assistant={<CampaignAssistant draft={draft} apply={apply} />} />}
         {step === "place" && <PlaceStep draft={draft} errors={errors} set={set} spots={spots} />}
         {step === "goal" && <GoalStep draft={draft} errors={errors} set={set} />}
         {step === "cover" && <CoverStep draft={draft} errors={errors} set={set} />}
