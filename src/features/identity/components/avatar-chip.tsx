@@ -31,8 +31,7 @@ export function AvatarChip({
   const Icon = meta.icon;
   return (
     <span
-      role="img"
-      aria-label={label ?? `${meta.label} avatar`}
+      {...(label === "" ? { "aria-hidden": true } : { role: "img", "aria-label": label ?? `${meta.label} avatar` })}
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center rounded-full border-[3px] border-dashed bg-navy-800 text-sand-100",
         meta.ring,

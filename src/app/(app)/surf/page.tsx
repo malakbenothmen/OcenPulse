@@ -58,9 +58,9 @@ async function Sessions({ flash }: { flash: Promise<string | null> }) {
           ["Time in the water", formatDuration(totals.minutes)],
           ["Spots", totals.spots],
         ].map(([label, value]) => (
-          <Card key={label as string} className="p-4 sm:p-5">
-            <dd className="font-display text-3xl text-aqua-300 tabular-nums">{value}</dd>
+          <Card key={label as string} className="flex flex-col p-4 sm:p-5">
             <dt className="mt-1 text-xs text-mist">{label}</dt>
+            <dd className="order-first font-display text-3xl text-aqua-300 tabular-nums">{value}</dd>
           </Card>
         ))}
       </dl>

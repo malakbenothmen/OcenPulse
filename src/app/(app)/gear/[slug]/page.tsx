@@ -31,7 +31,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr]">
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
+      <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
         <div className="overflow-hidden rounded-card border border-white/10 bg-sand-100">
           {product.images[0] ? (
             // eslint-disable-next-line @next/next/no-img-element -- Decathlon CDN image from the product data
@@ -61,7 +61,7 @@ async function Gear({ slug, requested }: { slug: Promise<string>; requested: Pro
         )}
       </aside>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex min-w-0 flex-col gap-6">
         <ActivityTracker event="gear.viewed" signedIn={Boolean(user)} />
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">

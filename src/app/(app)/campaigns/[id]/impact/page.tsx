@@ -111,9 +111,9 @@ function ReportView({ report }: { report: NonNullable<CampaignDetail["impact"]> 
       </div>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {kpis.map((k) => (
-          <div key={k.label} className="rounded-2xl bg-navy-950/50 p-4">
-            <dd className="font-display text-3xl text-aqua-300 tabular-nums">{k.value}</dd>
+          <div key={k.label} className="flex flex-col rounded-2xl bg-navy-950/50 p-4">
             <dt className="mt-1 text-xs text-mist">{k.label}</dt>
+            <dd className="order-first font-display text-3xl text-aqua-300 tabular-nums">{k.value}</dd>
           </div>
         ))}
       </dl>

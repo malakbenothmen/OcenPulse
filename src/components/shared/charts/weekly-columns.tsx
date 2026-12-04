@@ -78,6 +78,7 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
                 </text>
               </g>
             ))}
+            <g role="list" aria-label="Weeks">
             {data.map((d, i) => {
               const x0 = PAD.left + i * slot + (slot - (barW * 2 + 2)) / 2;
               return (
@@ -104,6 +105,7 @@ export function WeeklyColumns({ data, title }: { data: Week[]; title: string }) 
                 </g>
               );
             })}
+            </g>
           </svg>
           {active !== null && (
             <div

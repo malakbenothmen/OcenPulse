@@ -220,6 +220,7 @@ export function PreviewStep({ draft, groupName, spot }: { draft: Draft; groupNam
           spotCity: spot?.city ?? "",
         }}
       />
+      <div className="flex flex-col gap-3">
       <dl className={cn("grid content-start gap-3 text-sm")}>
         {[
           ["Type", CAMPAIGN_TYPE_META[draft.type].label],
@@ -233,8 +234,9 @@ export function PreviewStep({ draft, groupName, spot }: { draft: Draft; groupNam
             <dd>{v}</dd>
           </div>
         ))}
-        <div className="mt-2 rounded-xl bg-navy-950/50 p-4 text-mist">{draft.description || "No description yet."}</div>
       </dl>
+      <p className="rounded-xl bg-navy-950/50 p-4 text-sm text-mist">{draft.description || "No description yet."}</p>
+      </div>
     </div>
   );
 }

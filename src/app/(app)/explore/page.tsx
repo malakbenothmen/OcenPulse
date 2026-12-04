@@ -80,10 +80,10 @@ async function Kpis() {
       <ActivityTracker event="dashboard.viewed" signedIn={Boolean(user)} />
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile) => (
-          <Card key={tile.label} className="p-4 sm:p-5">
-            <dd className="font-display text-4xl text-sand-100 tabular-nums">{tile.value}</dd>
+          <Card key={tile.label} className="flex flex-col p-4 sm:p-5">
             <dt className="mt-1 text-sm">{tile.label}</dt>
-            <p className="mt-1 text-xs text-mist">{tile.sub}</p>
+            <dd className="order-first font-display text-4xl text-sand-100 tabular-nums">{tile.value}</dd>
+            <dd className="mt-1 text-xs text-mist">{tile.sub}</dd>
           </Card>
         ))}
       </dl>
@@ -215,9 +215,9 @@ async function Impact() {
                 ["Bags", row?.bags ?? 0],
                 ["≈ kg (estimate)", row ? Math.round(row.kg) : 0],
               ].map(([label, value]) => (
-                <div key={label as string}>
-                  <dd className="font-display text-2xl tabular-nums">{value}</dd>
+                <div key={label as string} className="flex flex-col">
                   <dt className="text-xs text-mist">{label}</dt>
+                  <dd className="order-first font-display text-2xl tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>

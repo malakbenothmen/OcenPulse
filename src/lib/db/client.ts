@@ -54,22 +54,7 @@ async function boot(): Promise<Handle> {
 }
 
 type DbState = { handle?: Promise<Handle>; migrations?: number };
-const globalForDb = globalThis as unknown as { __oceanPulseDbState?: DbState; __oceanPulseDb?: Promise<Db> };
-
-// Transitional (dev only): an earlier version cached a bare Promise<Db> under
-// `__oceanPulseDb`. Reuse that open PGlite instead of opening a second one on
-// the same data directory after hot reload. Safe to delete after a restart.
-if (!globalForDb.__oceanPulseDbState && globalForDb.__oceanPulseDb) {
-  const legacy = globalForDb.__oceanPulseDb;
-  globalForDb.__oceanPulseDbState = {
-    migrations: -1,
-    handle: legacy.then(async (db) => {
-      const { migrate } = await import("drizzle-orm/pglite/migrator");
-      type PgliteDb = Parameters<typeof migrate>[0];
-      return { db, migrate: () => migrate(db as unknown as PgliteDb, { migrationsFolder: MIGRATIONS_FOLDER }) };
-    }),
-  };
-}
+const globalForDb = globalThis as unknown as { __oceanPulseDbState?: DbState };
 
 /**
  * Lazily opens, migrates and (when empty) seeds the database once per process.

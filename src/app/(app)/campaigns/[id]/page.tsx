@@ -90,20 +90,24 @@ async function CampaignView({ id, published }: { id: Promise<string>; published:
         <aside className="flex flex-col gap-4">
           <Card className="flex flex-col gap-4">
             <dl className="flex flex-col gap-3 text-sm">
-              <div className="flex gap-3">
-                <CalendarDays className="size-4 text-aqua-300" aria-hidden />
+              <div>
                 <dt className="sr-only">Date</dt>
-                <dd>{formatDateTime(c.startsAt)}</dd>
+                <dd className="flex gap-3">
+                  <CalendarDays className="size-4 shrink-0 text-aqua-300" aria-hidden />
+                  {formatDateTime(c.startsAt)}
+                </dd>
               </div>
-              <div className="flex gap-3">
-                <Clock className="size-4 text-aqua-300" aria-hidden />
+              <div>
                 <dt className="sr-only">Duration</dt>
-                <dd>About {Math.round(c.durationMinutes / 60 * 10) / 10} h</dd>
+                <dd className="flex gap-3">
+                  <Clock className="size-4 shrink-0 text-aqua-300" aria-hidden />
+                  About {Math.round(c.durationMinutes / 60 * 10) / 10} h
+                </dd>
               </div>
-              <div className="flex gap-3">
-                <MapPin className="size-4 text-aqua-300" aria-hidden />
+              <div>
                 <dt className="sr-only">Place</dt>
-                <dd>
+                <dd className="flex gap-3">
+                  <MapPin className="size-4 shrink-0 text-aqua-300" aria-hidden />
                   {c.spotName}, {c.spotCity} ({c.spotCountry})
                 </dd>
               </div>

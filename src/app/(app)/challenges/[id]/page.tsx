@@ -124,9 +124,9 @@ async function Challenge({ id }: { id: Promise<string> }) {
               ["Spots documented", live.collective.documentedSpots],
               ["Goals assessed", live.collective.campaignsAssessed],
             ].map(([label, value]) => (
-              <div key={label as string} className="rounded-xl bg-navy-950/50 p-3">
-                <dd className="font-display text-2xl text-aqua-300 tabular-nums">{value}</dd>
+              <div key={label as string} className="flex flex-col rounded-xl bg-navy-950/50 p-3">
                 <dt className="text-xs text-mist">{label}</dt>
+                <dd className="order-first font-display text-2xl text-aqua-300 tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>
