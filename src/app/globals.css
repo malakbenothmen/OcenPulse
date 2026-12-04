@@ -188,3 +188,54 @@ body {
     letter-spacing: -0.015em;
   }
 }
+
+/* ---- Ocean Quest stage: light shafts, bubbles, floating cards ---- */
+@keyframes ray-sway {
+  from {
+    opacity: 0.18;
+    transform: rotate(var(--ray-angle, 12deg)) translateX(-12px);
+  }
+  to {
+    opacity: 0.42;
+    transform: rotate(var(--ray-angle, 12deg)) translateX(14px);
+  }
+}
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift, 12px), -95vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes card-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+.quest-ray {
+  animation: ray-sway 7s ease-in-out infinite alternate;
+}
+.quest-bubble {
+  animation: bubble-rise var(--bubble-time, 12s) linear infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+.quest-float {
+  animation: card-float var(--float-time, 5s) ease-in-out infinite alternate;
+  animation-delay: var(--float-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest-ray,
+  .quest-bubble,
+  .quest-float {
+    animation: none;
+  }
+}
