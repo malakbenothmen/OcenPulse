@@ -40,14 +40,15 @@ function PickHandler({ onPick }: { onPick: (lat: number, lng: number) => void })
   return null;
 }
 
-/** Leaflet + OpenStreetMap data (CARTO dark basemap). Client-only; loaded lazily by MapView. */
+/** Leaflet + OpenStreetMap tiles (no API key), darkened via CSS. Client-only; loaded lazily by MapView. */
 export default function LeafletMap({ markers, center, zoom = 6, onPick, className }: MapViewProps) {
   const start = center ?? (markers[0] ? { lat: markers[0].lat, lng: markers[0].lng } : { lat: 40, lng: 5 });
   return (
     <MapContainer center={[start.lat, start.lng]} zoom={zoom} scrollWheelZoom={false} className={className} style={{ background: "#04111c" }}>
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        maxZoom={19}
       />
       {markers.map((m) => (
         <Marker key={m.id} position={[m.lat, m.lng]} icon={pin(m.tone, m.active)} title={m.label}>

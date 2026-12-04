@@ -66,3 +66,11 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* OpenStreetMap tiles are light; invert them to sit in the deep-ocean theme. */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(70%);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}

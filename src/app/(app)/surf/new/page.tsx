@@ -27,7 +27,9 @@ async function NewSession() {
   const spots = await listSpots(await getDb());
   const now = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
-  const earlier = new Date(now.getTime() - 90 * 60_000);
+  // Default: the last 90 minutes, clamped to today so start never falls on the previous day.
+  const ninetyAgo = new Date(now.getTime() - 90 * 60_000);
+  const earlier = ninetyAgo.getDate() === now.getDate() ? ninetyAgo : new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return (
     <SessionForm
       spots={spots}
